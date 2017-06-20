@@ -4,7 +4,7 @@ This is a series of articles describing aspects of how I've come to use [Mithril
 
 ## Table of Contents
 
-- [Finding Mithril](Finding-Mithril.md)
+- [Finding Mithril](Finding-Mithril)
 - [Coming from Elm](Coming-From-Elm.md)
 - [Basic Mithril App Structure](Basic-Mithril-App-Structure.md)
 - _foxdonut's "Meiosis" pattern (TBD)_

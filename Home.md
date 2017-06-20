@@ -1,1 +1,17 @@
-Welcome to the the-mithril-diaries wiki!
+# Welcome to the-mithril-diaries wiki!
+
+This is a series of articles describing aspects of how I've come to use [Mithril](https://mithril.js.org/), and of collating/developing patterns-of-use. Recorded here mostly for my reference. Please use the table of contents below or the sidebar at right to navigate through articles.
+
+## Table of Contents
+
+- [Finding Mithril](Finding-Mithril.md)
+- [Coming from Elm](Coming-From-Elm.md)
+- [Basic Mithril App Structure](Basic-Mithril-App-Structure.md)
+- _foxdonut's "Meiosis" pattern (TBD)_
+- _Model-Management with Meiosis (TBD)_
+- _Model- and Route-Management with Meiosis (TBD)_
+- _Integrating 3rd-Party Components (TBD)_
+- _User Interface Animation (TBD)_
+- _Server-Side Rendering (TBD)_
+
+[Resources](Resources.md)

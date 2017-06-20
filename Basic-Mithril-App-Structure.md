@@ -1,6 +1,6 @@
 # Basic Mithril App Structure
 
-This is part of a [series of articles](Home.md) describing aspects of how I've come to use [Mithril](https://mithril.js.org/). This is not a basic Mithril tutorial -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
+This is part of a [series of articles](Home) describing aspects of how I've come to use [Mithril](https://mithril.js.org/). This is not a basic Mithril tutorial -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ This is part of a [series of articles](Home.md) describing aspects of how I've c
 
 ## Introduction
 
-This article reflects my current thoughts on structuring a SPA, here using Mithril (v1.x). While some of these thoughts stem from long-ago VB3 apps and their separation of concerns inspired by COM automation models, more recently they've been informed for [coming from Elm](Coming-From-Elm.md).
+This article reflects my current thoughts on structuring a SPA, here using Mithril (v1.x). While some of these thoughts stem from long-ago VB3 apps and their separation of concerns inspired by COM automation models, more recently they've been informed for [coming from Elm](Coming-From-Elm).
 
 Component-based app development is in vogue, and its premise is seductive: start with an individual "thing" that can manage its own state and display; combine individual things to create bigger, more complex things, then snap *those* together into an application. All very well, except IMO a huge downside is data and logic that are often federated, and which for that reason often are less than easy to reason about.
 

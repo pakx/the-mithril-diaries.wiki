@@ -5,8 +5,8 @@ This is a series of articles describing aspects of how I've come to use [Mithril
 ## Table of Contents
 
 - [Finding Mithril](Finding-Mithril)
-- [Coming from Elm](Coming-From-Elm.md)
-- [Basic Mithril App Structure](Basic-Mithril-App-Structure.md)
+- [Coming from Elm](Coming-From-Elm)
+- [Basic Mithril App Structure](Basic-Mithril-App-Structure)
 - _foxdonut's "Meiosis" pattern (TBD)_
 - _Model-Management with Meiosis (TBD)_
 - _Model- and Route-Management with Meiosis (TBD)_
@@ -14,4 +14,4 @@ This is a series of articles describing aspects of how I've come to use [Mithril
 - _User Interface Animation (TBD)_
 - _Server-Side Rendering (TBD)_
 
-[Resources](Resources.md)
+[Resources](Resources)

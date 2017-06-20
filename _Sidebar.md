@@ -1,8 +1,8 @@
 Contents
 
-- [Home](Home.md)
-- [Finding Mithril](Finding-Mithril.md)
-- [Coming from Elm](Coming-From-Elm.md)
-- [Basic Mithril App Structure](Basic-Mithril-App-Structure.md)
+- [Home](Home)
+- [Finding Mithril](Finding-Mithril)
+- [Coming from Elm](Coming-From-Elm)
+- [Basic Mithril App Structure](Basic-Mithril-App-Structure)
 
-[Resources](Resources.md)
+[Resources](Resources)

@@ -11,11 +11,12 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Consolidated App Actions](#consolidated-app-actions)
 - [Putting It All Together](#putting-it-all-together)
 - [Routing](#routing)
-- Odds-And-Ends
+- Odds-and-Ends
     - [Singleton `view` vs `createActions()`](#singleton-view-vs-createactions)
     - [Easy Testability](#easy-testability)
     - [Immutability?](#immutability)
     - [Using External Resources](#using-external-resources)
+    - [Initializing `model`](#initializing-model)
     - [_Everything_ in `model`?](#everything-in-the-model)
     - [i18n](#i18n)
     - [Does this Scale?](#does-this-scale)
@@ -150,7 +151,7 @@ function view() {
 }
 ```
 
-We can immediately see that that `view()` function can be made more modular, and broken out into sub-views. Let's do that, but also encaspsulate that modularity in an IIFE (note the `return view` toward its end); using ES6 or CommonJS modules would be another way to modularity/encapsulation.
+We can see immediately that `view()` can be made more modular, and broken out into sub-views. Let's do that, but also encaspsulate that modularity in an IIFE (note the `return view` toward its end); using ES6 or CommonJS modules would be another way to modularity/encapsulation.
 
 While we're at it we'll also pass that app-model into the view function (to then pass as necessary to sub-views) so that the view operate on passed-in data rather than reach out and access a global variable. Thus we now have:
 
@@ -319,6 +320,8 @@ Let's look at handling routing with the  app structure we've built. Our strategy
 Specifically, we'll use `m.mount()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) (which we can consider "outside input") we'll call a method of the `actions` object, the `actions` object will update `model` ... which will then be rendered by `view()`.
 
 As an example we'll create a small new app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from above. Here's `app.js`:
+
+_Note: `createRouteResolver()` isn't needed, of course -- we could as well write it out by hand._
 
 ```
 // app.js
@@ -521,7 +524,7 @@ var view = (function () {
 
 Also see the [Extended Example](#extended-example) referenced below.
 
-## Odds-And-Ends
+## Odds-and-Ends
 
 ### Singleton `view` vs `createActions()`
 
@@ -583,13 +586,33 @@ function createActions(model, dataApi) {
 }
 ```
 
+### Initializing `model`
+
+In the simple case when the initial `model` is defaulted to static values, something like the `createModel()` we've seen before should suffice. But what if `model` initialization needs external data? We may be tempted to do this in a lifecycle hook of a top-level component, but my preference is to express initialization outside the view, in the initial wiring. For example:
+
+```
+window.onload = function () {
+    var model = createModel()
+        , dataApi = createDataApi(settings)
+        , actions = createActions(model, dataApi)
+
+    actions.modelInitialize() // async
+
+    m.mount(document.body, view(model, actions))
+}
+
+//...
+```
+
+`actions.modelInitialize()` is async, which means `m.mount(...)` runs immediately and likely displays a view with UI elements but no data. Once `modelInitialize()` resolves, the view automatically re-renders with fetched/initialized data.
+
 ### _Everything_ in `model`?
 
 My current thinking is yes, everything -- both domain data (items, users, what have you), _and_ state data (_is a panel expanded?_ _which tab is selected?_ perhaps even _is a tooltip visible?_). Each could be in a named sub-section of `model`. See also [What is a View Model](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html), and [Mapping view models](http://lhorie.github.io/mithril-blog/mapping-view-models.html)
 
 ### i18n
 
-Not directly affected by this app structure, really. Just arrange for `view()` to draw its labels and messages from a "culture pack", which could be a simple POJO of keys to culture-specific messages and functions.
+Not directly affected by this app structure, really. Just arrange for `view()` to get its labels and messages from a "culture pack", which could be a simple POJO of keys to culture-specific messages and functions.
 
 ### Does this Scale?
 
@@ -597,7 +620,7 @@ Don't know. Haven't done any recent "big" apps, and don't know if this structure
 
 ### Extended Example
 
-See here (_TODO: insert-link_) for a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that uses `m.route()`/is route-aware, uses initial settings and accesses external resources, and that's structured just as we've explored here. The following image shows its code outline.
+See here [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic) for a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that uses `m.route()`/is route-aware, uses initial settings, accesses external resources, and is structured just as we've explored here. The following image shows its code outline.
 
 ![Mithril-HN-Basic code outline](images/mithril-hn-basic-outline.PNG "Mithril-HN-Basic code outline")
 

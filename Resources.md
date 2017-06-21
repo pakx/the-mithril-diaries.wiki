@@ -15,9 +15,8 @@ List of currently-interesting resources.
 
 ## To Follow-up
 
-1. server-side rendering [Isomorphic JS with Mithril]
+1. server-side rendering [Isomorphic JS with Mithril](https://isomorphic-mithril.mvlabs.it/en/), also [Isomorphic applications with mithril](https://gist.github.com/StephanHoyer/bddccd9e159828867d2a)
 1. Fiddle + Google maps https://jsfiddle.net/barney/wm37Lkqd/
-(https://isomorphic-mithril.mvlabs.it/en/), [Isomorphic applications with mithril](https://gist.github.com/StephanHoyer/bddccd9e159828867d2a)
 1. [Twirlip7](http://rawgit.com/pdfernhout/Twirlip7/master/src/ui/index.html) pdfernhout app that does ... something
 1. jaforbes post on render-node? https://gitter.im/mithriljs/mithril.js?at=593950cd31f589c64f88e269
 1. arthurclemens post re non-trivial examples https://github.com/ArthurClemens/mithril-infinite/tree/master/packages/examples, https://github.com/ArthurClemens/mithril-slider/tree/master/packages/examples
@@ -25,10 +24,10 @@ List of currently-interesting resources.
 
 ## General
 
-1. sanctuary-js/sanctuary-def: Run-time type system for JavaScripthttps://github.com/sanctuary-js/sanctuary-def
+1. sanctuary-js/sanctuary-def: Run-time type system for JavaScript https://github.com/sanctuary-js/sanctuary-def
 1. Ramda primers http://randycoulman.com/blog/categories/thinking-in-ramda/, https://www.sitepoint.com/functional-programming-with-ramda/
 1. Create just enough DOM to show what fits onscreen [Occlusion culling](http://stackoverflow.com/questions/32351037/perfomance-issues-with-large-number-of-elements-in-mithril-js). See also: [table-scroll](http://embed.plnkr.co/TQuzWpBzP4AMN874gOfF/preview)
 1. Pure CSS collapsible tree menu https://www.thecssninja.com/css/css-tree-menu
-1. Maintaining scroll positions in all browsers https://brigade.engineering/maintaining-scroll-positions-in-all-browsers-a280d49bffca
 1. Add tooltips built entirely in CSS to nearly any element Gitter-link from orbitbot? https://github.com/primer/primer-tooltips)
+1. Maintaining scroll positions in all browsers https://brigade.engineering/maintaining-scroll-positions-in-all-browsers-a280d49bffca
 1. window.onload vs document.onload http://stackoverflow.com/questions/588040/window-onload-vs-document-onload

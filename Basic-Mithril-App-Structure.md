@@ -20,6 +20,7 @@ This is part of a [series of articles](Home) describing aspects of how I've come
     - [_Everything_ in `model`?](#everything-in-the-model)
     - [i18n](#i18n)
     - [Does this Scale?](#does-this-scale)
+    - [No components? _Really_?](#no-components-really)
     - [Extended Example](#extended-example)
 - [TLDR / Conclusion](#tldr--conclusion)
 
@@ -43,6 +44,7 @@ We'll start off implementing an auto-re-rendered app using `m.mount()`. After wh
 
 Here's the HTML, which we'll use through the rest of this article:
 
+###### Code Listing: HTML template
 ```
 <!--index.html-->
 <!DOCTYPE html>
@@ -235,6 +237,7 @@ function createActions(model) {
 
 Now that we've encapsulated the model, view, and actions into discrete entities, let's put them all together. Essentially we'll set up an initial model, create an actions object, then pass both those into the view. We'll also wrap that initial bare `var model = {...}` into a `createModel()` function, which can help if our initial model setup is more involved.
 
+###### Code Listing: putting it all together
 ```
 // app.js
 
@@ -313,6 +316,8 @@ Notice the sequence of events, and the resulting unidirectional data flow:
 
 ... and we're back to step 1!
 
+![Unidirectional Data Flow](images/unidirectional-data-flow.png "Unidirectional data flow")
+
 ## Routing
 
 Let's look at handling routing with the  app structure we've built. Our strategy will be to represent changes in the route as changes in the model ... then to continue as before by using that model to render a view.
@@ -321,7 +326,7 @@ Specifically, we'll use `m.mount()` and a [RouteResolver](https://mithril.js.org
 
 As an example we'll create a small new app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from above. Here's `app.js`:
 
-_Note: `createRouteResolver()` isn't needed, of course -- we could as well write it out by hand._
+_Note: `createRouteResolver()` isn't needed, of course -- we could as well write a RouteResolver  by hand._
 
 ```
 // app.js
@@ -412,6 +417,8 @@ var view = (function () {
 ```
 
 What if our routes also had route- and maybe even query-params? As a contrived example let's say the `/fruits` and `/vegetables` routes have `:name` and `:color` respectively as optional route params, and `qty` in each case as a query param. Here's `app.js`:
+
+###### Code Listing: routing + params
 
 ```
 // app.js
@@ -618,9 +625,13 @@ Not directly affected by this app structure, really. Just arrange for `view()` t
 
 Don't know. Haven't done any recent "big" apps, and don't know if this structure breaks. If it comes to that I'd explore modularity and load-on-demand.
 
+### No components? _Really_?
+
+Time to disambiguate, and let's use the Mithril definition of [component](https://mithril.js.org/#components) to concretize things: what I don't care for is components used as a unit of app-modularity, especially when used to hold state and to express behavior. Using components as a view-only mechanism is just fine, and in fact in the `m.mount()` examples above `vwApp()` by necessity creates/returns a component.
+
 ### Extended Example
 
-See here [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic) for a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that uses `m.route()`/is route-aware, uses initial settings, accesses external resources, and is structured just as we've explored here. The following image shows its code outline.
+See [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic) for a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that uses `m.route()`/is route-aware, uses initial settings, accesses external resources, and is structured just as we've explored here. The following image shows its code outline.
 
 ![Mithril-HN-Basic code outline](images/mithril-hn-basic-outline.PNG "Mithril-HN-Basic code outline")
 

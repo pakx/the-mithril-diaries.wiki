@@ -7,7 +7,7 @@ Contents
 - [Basic Mithril App Structure](Basic-Mithril-App-Structure)
 - _foxdonut's "Meiosis" pattern (TBD)_
 - [Model-Management with Meiosis](Model-Management-with-Meiosis)
-- _Model- and Route-Management with Meiosis (TBD)_
+- [Model- and Route-Management with Meiosis](Model-and-Route-Management-with-Meiosis)
 - _Integrating 3rd-Party Components (TBD)_
 - _User Interface Animation (TBD)_
 - _Server-Side Rendering (TBD)_

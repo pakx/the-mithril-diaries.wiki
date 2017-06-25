@@ -10,8 +10,7 @@ List of currently-interesting resources.
 1. [Mithril Gitter](https://gitter.im/mithriljs/mithril.js)
 1. [Mithril Blog](http://lhorie.github.io/mithril-blog/)
 1. [Mithril wiki](https://github.com/MithrilJS/mithril.js/wiki)
-1. Mithril examples https://mithril-examples.firebaseapp.com/
-1. "A curated list of mithril.js awesome" https://github.com/orbitbot/awesome-mithril
+1. "Awesome Mithril" https://github.com/orbitbot/awesome-mithril
 1. "Components, mixins, patterns and code" https://github.com/eddyystop/mithril-components
 
 ## To Follow-up

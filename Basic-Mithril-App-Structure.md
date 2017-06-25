@@ -12,6 +12,7 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Putting It All Together](#putting-it-all-together)
 - [Routing](#routing)
 - Odds-and-Ends
+    - [Touchpoints](#touchpoints)
     - [Singleton `view` vs `createActions()`](#singleton-view-vs-createactions)
     - [Easy Testability](#easy-testability)
     - [Immutability?](#immutability)
@@ -328,6 +329,8 @@ As an example we'll create a small new app which will display a "FRUITS" or "VEG
 
 _Note: `createRouteResolver()` isn't needed, of course -- we could as well write a RouteResolver  by hand._
 
+###### Code Listing: routing
+
 ```
 // app.js
 
@@ -532,6 +535,12 @@ var view = (function () {
 Also see the [Extended Example](#extended-example) referenced below.
 
 ## Odds-and-Ends
+
+### Touchpoints
+
+Points to have in mind:
+
+- sync-ing route-to-model starts with routeResolver-`onmatch()` calling `actions.onNavigateTo(...)`. What we pass as arguments depends on our routes and needs -- recall that for the first routing example above we passed what amounted to the route name ("fruits", "vegetables"), and for the routing + params example we passed the route-pattern ("/fruits", "/fruits/:name", etc). The rule of thumb is to pass in something that lets `onNavigateTo()` uniquely identify the route, thereby figure out expected params, and set model state. (BTW, while it's possible for `actions.onNavigateTo()` to get route information by calling `m.route.get()` directly, we'll prefer to pass in that information.)
 
 ### Singleton `view` vs `createActions()`
 

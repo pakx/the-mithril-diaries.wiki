@@ -39,19 +39,21 @@ window.addEventListener("DOMContentLoaded", function(){
 
 Adding Meiosis for model-management is straightforward, at least in the sense of adding the actual boilerplate lines of code. For how Meiosis works please see this prior article: (TODO: add link, foxdonut's "Meiosis" pattern), and this section in the Meiosis docs: [Quick Introduction to Streams](https://github.com/foxdonut/meiosis/wiki/Quick-Intro-to-Streams).
 
+###### Code Listing: basic setup
+
 ```
 // Create separate model, actions, view + Meiosis boilerplate
 var model = createModel()               // model-object
     , update = m.stream()               // stream of updates
     , models = m.stream.scan(           // stream of models
-        (mdl, mdlUpdate) => mdlUpdate(mdl), model, update
+        function(mdl, mdlUpdate) {return mdlUpdate(mdl)}, model, update
     )
     , actions = createActions(update)   // actions-object
     , view = function(){...}            // view-function
 
 // Wire them together
 window.addEventListener("DOMContentLoaded", function(){
-    models.map(model => m.render(document.body, view(model, actions)))
+    models.map(function(model) {m.render(document.body, view(model, actions))})
 })
 
 ```
@@ -61,6 +63,8 @@ window.addEventListener("DOMContentLoaded", function(){
 While without Meiosis `actions` closures over `model`, with Meiosis it closures over the `update` stream set up by Meiosis boilerplate. If a method `actions.onButtonClick()` needs to increment a property `model.clickCount`, here's how to do it:
 
 ```
+//...
+
 function createActions(update) {
     return {
         onButtonClick : onButtonClick
@@ -172,9 +176,9 @@ function view(model, actions) {
 }
 ```
 
-Notice that our basic app structure is still the same, we still have unidirectional data flow, plus we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
+Notice that our basic app structure is still the same, we still have unidirectional data flow, and we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
 
-(For a slightly-modified Flems version, see [here](https://goo.gl/GgwuJP))
+(For a Flems version of this example, see [here](https://goo.gl/GgwuJP))
 
 ## Odds-and-Ends
 
@@ -182,9 +186,9 @@ Notice that our basic app structure is still the same, we still have unidirectio
 
 Sometimes in an `actions` method we may want to access/read values from the `model`, perform some async operations, and only then actually `update()` the model. In such cases -- since with our setup above we can access `model` only via `update(...)` -- it may seem a waste to call `update` simply to retrieve-read-return the model, only to call `update()` again a few moments later to do the actual updates we want.
 
-We could address this in different ways: a) modify `createActions()` to accept and closure over model as we did earlier, b) have `view` pass `model` as a first-argument to the `actions` method, c) in the `actions` method, simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it.
+We could address this in different ways: a) modify `createActions()` to accept and closure over model as we did earlier, b) have `view` pass `model` as a first-argument to the `actions` method that needs it, c) in the `actions` method, simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it.
 
-From some discussion with foxdonut, Meiosis creator, I've been convinced to adopt the "c" option from above -- simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it, and let Mithril do its job of not re-rendering if not needed. Here's a sample snippet:
+From brief [discussion](https://gitter.im/foxdonut/meiosis?at=593c11c37503e2b7062d18bf) with foxdonut, Meiosis' creator, I'm persuaded to adopt the "c" option from above -- simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it, and let Mithril do its job of not re-rendering if not needed. Here's a sample snippet:
 
 ```
 // ...
@@ -198,18 +202,18 @@ function createActions(update, dataApi) {
     function someOperation() {
         update(function(model) {
             var val = model.someVal
-            dataApi.fetchSomeValue(val)  // async
+            dataApi.fetchSomeVal(val)   // async
                 .then(function(data) {
                     model.someVal = data
-                    return model         // return modified
+                    return model        // return modified
                 })
-            return model                 // <--- unmodified
+            return model                // <--- unmodified
         })
     }
 }
 ```
 
-Of course, we don't need to nest update physically and are free to rearrange that code as we wish -- perhaps with promises, or even just a humble `setTimeOut(..., 0)` like so:
+Of course, we don't need to nest `update`s physically and are free to rearrange that code -- perhaps with promises, or with an ordinary `setTimeOut(..., 0)` like so:
 
 ```
 // ...
@@ -218,16 +222,18 @@ Of course, we don't need to nest update physically and are free to rearrange tha
         update(function(model) {
             var val = model.someVal
             setTimeOut(function() {     // async, at end of job-queue
-                fetchSomeValue(val)
+                fetchSomeVal(val)
             }, 0)
             return model
         })
 
-        function fetchSomeValue(val) {
-            dataApi.fetchSomeValue(val)
+        function fetchSomeVal(val) {
+            dataApi.fetchSomeVal(val)   // async
                 .then(function(data) {
-                    model.someVal = data
-                    return model
+                    update(function(model) {
+                        model.someVal = data
+                        return model
+                    })
                 })
         }
     }

@@ -72,6 +72,6 @@ In this section we'll consider specific animation libraries:
 
 ### Anime.js
 
-Anime.js is a ~ 11k library with what seems a wealth of features. See [Anime.js](./ui-animation-assets/AnimeJS)
+Anime.js is a ~ 11k library with what seems a wealth of features. See [Anime.js](AnimeJS)
 
 ### GSAP

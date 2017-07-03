@@ -2,7 +2,7 @@
 
 This is part of a [series of articles](Home) describing aspects of how I've come to use [Mithril](https://mithril.js.org/). This is not a basic Mithril tutorial -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
 
-This specific article explores using [Anime.js](http://animejs.com/) as a "[vanimation](../UI-Animation#vanimation)" library for Mithril [UI Animation](../UI-Animation). We'll be building on our [Basic Mithril App Structure](../Basic-Mithril-App-Structure), so please read that article if you haven't already.
+This specific article explores using [Anime.js](http://animejs.com/) as a "[vanimation](UI-Animation#vanimation)" library for Mithril [UI Animation](UI-Animation). We'll be building on our [Basic Mithril App Structure](Basic-Mithril-App-Structure), so please read that article if you haven't already.
 
 ## Table of Contents
 

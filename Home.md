@@ -11,8 +11,10 @@ This is a series of articles describing aspects of how I've come to use [Mithril
 - _foxdonut's "Meiosis" pattern (TBD)_
 - [Model-Management with Meiosis](Model-Management-with-Meiosis)
 - [Model- and Route-Management with Meiosis](Model-and-Route-Management-with-Meiosis)
-- _Integrating 3rd-Party Components (TBD)_
-- _User Interface Animation (TBD)_
+- _Integrating 3rd-Party Visual Widgets (TBD)_
+- _UI Animation (TBD)_
+- _Gestures/Physics? (TBD)_
+- _Drag/Drop (TBD)_
 - _Server-Side Rendering (TBD)_
 
 [Resources](Resources)

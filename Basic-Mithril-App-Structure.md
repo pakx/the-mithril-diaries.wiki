@@ -80,7 +80,7 @@ var model = {
 }
 ```
 
-That in hand, here's a first pass at UI-rendering JavaScript. (We'll use Mithril's `m.mount()`, which automatically redraws the UI. Remember that it needs to be passed a [component](https://mithril.js.org/#components) rather than a vnode.)
+That in hand, here's a first pass at UI-rendering JavaScript. (We're using Mithril's `m.mount()`, which automatically redraws the UI. Remember that it needs to be passed a [component](https://mithril.js.org/#components) rather than a vnode.)
 
 ```
 // app.js
@@ -323,7 +323,7 @@ Notice the sequence of events, and the resulting unidirectional data flow:
 
 Let's look at handling routing with the  app structure we've built. Our strategy will be to represent changes in the route as changes in the model ... then to continue as before by using that model to render a view.
 
-Specifically, we'll use `m.mount()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) (which we can consider "outside input") we'll call a method of the `actions` object, the `actions` object will update `model` ... which will then be rendered by `view()`.
+Specifically, we'll use `m.route()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) (which we can consider "outside input") we'll call a method of the `actions` object, the `actions` object will update `model` ... which will then be rendered by `view()`.
 
 As an example we'll create a small new app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from above. Here's `app.js`:
 

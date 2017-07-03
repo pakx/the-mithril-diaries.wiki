@@ -105,5 +105,5 @@ Here's a [gist](https://gist.github.com/pakx/e6ee91e1789edaa5250231a8e6953934) t
 
 ## Odds-and-Ends
 
-- In the demos above we reset an animation by replacing its target POJO with a new POJO that's been set to initial values. While this has the effect of resetting the UI, the `anime()` function is still animating the original POJO *and* calling `m.redraw()`. What we need is a way to cancel or stop ongoing animations. Anime.js probably offers a function to do that; will update as I learn more.
+- In the demos above we reset an animation by replacing its target POJO with a new POJO that's been set to initial values. While this has the effect of resetting the UI, the `anime()` function is still animating the original POJO *and* calling `m.redraw()`. What we need is a way to cancel or stop ongoing animations. _Anime.js probably offers a function to do that; will update as I learn more._
 

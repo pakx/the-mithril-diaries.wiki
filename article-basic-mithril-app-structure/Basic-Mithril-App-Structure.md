@@ -46,7 +46,7 @@ We'll start off implementing an auto-re-rendered app using `m.mount()`. After wh
 Here's the HTML, which we'll use through the rest of this article:
 
 ###### Code Listing: HTML template
-```
+```html
 <!--index.html-->
 <!DOCTYPE html>
 <html>
@@ -66,23 +66,23 @@ Here's the HTML, which we'll use through the rest of this article:
 
 We already know our app needs to track 2 bits of data: the message to display, and the number of times the button is clicked. Thus at minimum we have:
 
-```
+```javascript
 var msg = "Hello, world!"
     , clickCount = 0
 ```
 
 Let's combine that into a single "model":
 
-```
+```javascript
 var model = {
     msg: "Hello, world!"
     , clickCount: 0
 }
 ```
 
-That in hand, here's a first pass at UI-rendering JavaScript. (We're using Mithril's `m.mount()`, which automatically redraws the UI. Remember that it needs to be passed a [component](https://mithril.js.org/#components) rather than a vnode.)
+That in hand, here's a first pass at UI-rendering JavaScript. (We're using Mithril's `m.mount()`, which automatically redraws the UI. Remember that it needs to be passed a [component](https://mithril.js.org/#components) rather than a [vnode](https://mithril.js.org/vnodes.html).
 
-```
+```javascript
 // app.js
 var model = {
     msg: "Hello, world!"
@@ -118,7 +118,7 @@ window.addEventListener("DOMContentLoaded", function(){
 
 Similar to what we did with the model, let's collect/extract that soup of UI-rendering `m()` calls into a single `view()` function. `app.js` now looks like this:
 
-```
+```javascript
 // app.js
 
 window.addEventListener("DOMContentLoaded", function(){
@@ -158,7 +158,7 @@ We can see immediately that `view()` can be made more modular, and broken out in
 
 While we're at it we'll also pass that app-model into the view function (to then pass as necessary to sub-views) so that the view operate on passed-in data rather than reach out and access a global variable. Thus we now have:
 
-```
+```javascript
 // app.js
 
 window.addEventListener("DOMContentLoaded", function(){
@@ -219,7 +219,7 @@ var view = (function () {
 
 See that `model.clickCount += 1` in the preceding code? That's really application behavior/logic, and similar to what we did with `view()` let's extract/consolidate that too into a single entity. Since these actions operate on the model, and we'd like to pass in a model as we do with `view()`, let's set up something to allow for that:
 
-```
+```javascript
 // ...
 
 function createActions(model) {
@@ -238,16 +238,20 @@ function createActions(model) {
 
 Now that we've encapsulated the model, view, and actions into discrete entities, let's put them all together. Essentially we'll set up an initial model, create an actions object, then pass both those into the view. We'll also wrap that initial bare `var model = {...}` into a `createModel()` function, which can help if our initial model setup is more involved.
 
+I choose to use a `main()` function, which itself is called from `window.addEventListener("DOMContentLoaded", ...)`. YMMV.
+
 ###### Code Listing: putting it all together
-```
+```javascript
 // app.js
 
-window.addEventListener("DOMContentLoaded", function(){
+window.addEventListener("DOMContentLoaded", main)
+
+function main() {
     var model = createModel()
         , actions = createActions(model)
 
     m.mount(document.body, view(model, actions))
-})
+}
 
 function createModel() {
     return {
@@ -331,21 +335,23 @@ _Note: `createRouteResolver()` isn't needed, of course -- we could as well write
 
 ###### Code Listing: routing
 
-```
+```javascript
 // app.js
 
 var settings = {
     paths : ["fruits", "vegetables"]
 }
 
-window.addEventListener("DOMContentLoaded", function(){
+window.addEventListener("DOMContentLoaded", main)
+
+function main() {
     var model = createModel(settings)
         , actions = createActions(model)
         , routeResolver = createRouteResolver(model, actions)
         , defaultRoute = "/" + settings.paths[0]
 
     m.route(document.body, defaultRoute, routeResolver)
-})
+}
 
 function createModel(settings) {
     return {
@@ -423,26 +429,27 @@ What if our routes also had route- and maybe even query-params? As a contrived e
 
 ###### Code Listing: routing + params
 
-```
+```javascript
 // app.js
 
-var settings = {
-    paths : [
-        {name: "fruits", route: "/fruits"}
-        , {name: "fruits-name", route: "/fruits/:name"}
-        , {name: "vegetables", route: "/vegetables"}
-        , {name: "vegetables-color", route: "/vegetables/:color"}
-    ]
-}
+window.addEventListener("DOMContentLoaded", main)
 
-window.addEventListener("DOMContentLoaded", function(){
-    var model = createModel(settings)
-        , actions = createActions(model)
-        , routeResolver = createRouteResolver(model, actions)
-        , defaultRoute = settings.paths[0].route
+function main() {
+    var settings = {
+        paths : [
+            {name: "fruits", route: "/fruits"}
+            , {name: "fruits-name", route: "/fruits/:name"}
+            , {name: "vegetables", route: "/vegetables"}
+            , {name: "vegetables-color", route: "/vegetables/:color"}
+        ]
+    }
+    , model = createModel(settings)
+    , actions = createActions(model)
+    , routeResolver = createRouteResolver(model, actions)
+    , defaultRoute = settings.paths[0].route
 
     m.route(document.body, defaultRoute, routeResolver)
-})
+}
 
 function createModel(settings) {
     return {
@@ -562,15 +569,17 @@ Speaking of which, mutability hasn't bitten me yet but if immutability is your t
 
 What about fetching external data, or generally working with external resources? My preference is to create a "data API" and to closure `actions` over that as well. Like so:
 
-```
-window.addEventListener("DOMContentLoaded", function(){
+```javascript
+window.addEventListener("DOMContentLoaded", main)
+
+function main(){
     var settings = { apiHost: ...}
         , model = createModel()
         , dataApi = createDataApi(settings)
         , actions = createActions(model, dataApi)
 
     m.mount(document.body, view(model, actions))
-})
+}
 
 // ...
 
@@ -606,8 +615,10 @@ function createActions(model, dataApi) {
 
 In the simple case when the initial `model` is defaulted to static values, something like the `createModel()` we've seen before should suffice. But what if `model` initialization needs external data? We may be tempted to do this in a lifecycle hook of a top-level component, but my preference is to express initialization outside the view, in the initial wiring. For example:
 
-```
-window.onload = function () {
+```javascript
+window.addEventListener("DOMContentLoaded", main)
+
+function main() {
     var model = createModel()
         , dataApi = createDataApi(settings)
         , actions = createActions(model, dataApi)
@@ -648,17 +659,14 @@ See [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic) for a basic ver
 
 TLDR, the basic SPA/app structure: a single model that represents the entire application, a single view-function that renders a UI based on that model, a single entity that represents app behavior -- all wired together.
 
-```
+```javascript
 // Create separate model, actions, view
 var model = createModel()               // model-object
     , actions = createActions(model)    // actions-object
     , view = function(){...}            // view-function
 
 // Wire them together
-window.addEventListener("DOMContentLoaded", function(){
-    m.mount(document.body, view(model, actions))
-})
-
+m.mount(document.body, view(model, actions))
 ```
 
 Of different ways to structure an app, this is one that's served me well ... thus far.

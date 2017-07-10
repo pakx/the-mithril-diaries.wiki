@@ -21,7 +21,7 @@ Meiosis route-management has just 2 fundamental aspects: when the browser-naviga
 
 As we've seen earlier adding Meiosis for model-management in our basic app structure is nearly noninvasive: ~ 3 lines of boilerplate, and change `actions` methods to use `update`.
 
-Adding Meiosis for route-management is only a little more involved -- some more boilerplate and, more important, some details to wire together, mostly to do with `routeSync`.
+Adding Meiosis for route-management is only a little more involved -- some more boilerplate and, more important, some details to wire together, mostly to do with `routeSync()`.
 
 ## Adding Meiosis
 
@@ -31,34 +31,35 @@ With our app-structure, here's the basic setup.
 
 ###### Code Listing: basic setup
 
-```
+```javascript
 var settings = {
-    routePrefix: "#"
-    , defaultRoute: "/"
-    , routesDesc: [
-        {name:"Home", route: "/"}
-        , {name:"Login", route: "/login"}
-        , {name:"Item", route: "/item/:id"}
-    ]
-}
+        routePrefix: "#"
+        , defaultRoute: "/"
+        , routesDesc: [
+            {name:"Home", route: "/"}
+            , {name:"Login", route: "/login"}
+            , {name:"Item", route: "/item/:id"}
+        ]
+    }
+    , model = createModel(settings)
+    , update = m.stream()
+    , actions = createActions(update)
+    , routeResolver = createRouteResolver(model, actions)
+    , models = m.stream.scan(
+        function(mdl, mdlUpdate) {return mdlUpdate(mdl)}, model, update
+    )
+    , routeSync = createRouteSync(settings)
+    , stub = document.createElement("div")
 
-window.addEventListener("DOMContentLoaded", function() {
-    var model = createModel(settings)
-        , update = m.stream()
-        , actions = createActions(update)
-        , routeResolver = createRouteResolver(model, actions)
-        , models = m.stream.scan(
-            function(mdl, mdlUpdate) {return mdlUpdate(mdl)}, model, update
-        )
-        , routeSync = createRouteSync(settings)
-        , stub = document.createElement("div")
+m.route.prefix(settings.routePrefix)
 
-    m.route.prefix(settings.routePrefix)
-    m.route(stub, settings.defaultRoute, routeResolver) // on route change, fix up model
-    models.map(routeSync)                               // on model change, fix up route
+// on route change, fix up model
+m.route(stub, settings.defaultRoute, routeResolver)
 
-    models.map(function(model) {m.render(document.body, view(model, actions))})
-})
+// on model change, fix up route
+models.map(routeSync)
+
+models.map(function(model) {m.render(document.body, view(model, actions))})
 
 // ...
 ```
@@ -71,31 +72,36 @@ Lines `, update = ...` `, models = ...`, and that last `models.map()` we know fr
 
 What remains is this:
 
-```
-    var ...
-        , routeSync = createRouteSync(settings)
-        , stub = document.createElement("div")
+```javascript
+var ...
+    , routeSync = createRouteSync(settings)
+    , stub = document.createElement("div")
 
-    m.route(stub, defaultRoute, routeResolver)  // on route change, fix up model
-    models.map(routeSync)                       // on model change, fix up route
+// on route change, fix up model
+m.route(stub, settings.defaultRoute, routeResolver)
 
-    // ...
+// on model change, fix up route
+models.map(routeSync)
+
+// ...
 ```
 
 Of these `stub` and `m.route()` are easier to understand -- to use `m.route()` we need to give it a DOM node onto which to draw the UI. As explained in the Meiosis article referenced above, we pass to `m.route()` a dummy, un-mounted DOM node, and a routeResolver that doesn't render anything (see routeResolver-`render: noRender` in the example in the next section) just so it can do its thing. What interests us is that on route changes it will invoke routeResolver-`onmatch()`.
 
 The 2 lines that remain, `, routeSync = ...` and `models.map(routeSync)` are conceptually easy to understand -- `routeSync` is a function that accepts `model` as an argument and modifies the browser URL to reflect that model; `models.map(...)` applies `routeSync` every time `model` changes. The associated implementation isn't involved, either. Here's `createRouteSync()`:
 
-```
+```javascript
 /// Returns a function that modifies browser URL to reflect model
 function createRouteSync(settings) {
-    var name2Route = settings.routesDesc.reduce(        // {routeName -> route}
+    var // {routeName -> route}
+        name2Route = settings.routesDesc.reduce(
             function(acc, itm) {
                 acc[itm.name] = itm.route;
                 return acc;
             }, {}
         )
-        , routeCompile = settings.routesDesc.reduce(    // {route -> compiled-route}
+        // {route -> compiled-route}
+        , routeCompile = settings.routesDesc.reduce(
             function(acc, itm) {
                 acc[itm.route] = pathToRegexp.compile(itm.route);
                 return acc;
@@ -120,11 +126,13 @@ Here's our version of [Mithril Router](https://github.com/foxdonut/meiosis/wiki/
 
 For a Flems version, see [here](http://yep.it/ymhrzq)
 
+for the src, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-and-route-management-with-meiosis)
+
 Here's `index.html`:
 
 _(Note: path-to-regexp-js is usually included via npm. Here we use a version from rawgit for demonstration only.)_
 
-```
+```html
 <!-- index.html -->
 <!DOCTYPE html>
 <html>
@@ -145,7 +153,7 @@ _(Note: path-to-regexp-js is usually included via npm. Here we use a version fro
 
 Here's `app.css`:
 
-```
+```css
 /* app.css*/
 .active{background-color:yellow;font-weight:bold;}
 ul.nav li {display:inline;margin-right:5px;}
@@ -153,21 +161,22 @@ ul.nav li {display:inline;margin-right:5px;}
 
 And here's `app.js`:
 
-```
+```javascript
 // app.js
 
-var settings = {
-    routePrefix: "#"
-    , defaultRoute: "/"
-    , routesDesc: [
-        {name:"Home", route: "/"}
-        , {name:"Login", route: "/login"}
-        , {name:"Item", route: "/item/:id"}
-    ]
-}
+window.addEventListener("DOMContentLoaded", main)
 
-window.addEventListener("DOMContentLoaded", function() {
-    var model = createModel(settings)
+function main() {
+    var settings = {
+            routePrefix: "#"
+            , defaultRoute: "/"
+            , routesDesc: [
+                {name:"Home", route: "/"}
+                , {name:"Login", route: "/login"}
+                , {name:"Item", route: "/item/:id"}
+            ]
+        }
+        , model = createModel(settings)
         , update = m.stream()
         , actions = createActions(update)
         , routeResolver = createRouteResolver(model, actions)
@@ -178,11 +187,11 @@ window.addEventListener("DOMContentLoaded", function() {
         , stub = document.createElement("div")
 
     m.route.prefix(settings.routePrefix)
-    m.route(stub, settings.defaultRoute, routeResolver) // on route change, fix up model
-    models.map(routeSync)                               // on model change, fix up route
+    m.route(stub, settings.defaultRoute, routeResolver)
+    models.map(routeSync)
 
     models.map(function(model) {m.render(document.body, view(model, actions))})
-})
+}
 
 var view = (function(){
     
@@ -209,7 +218,7 @@ var view = (function(){
                 var params = defaults[itm.name] || {}
                 return m("li"
                     , m("button"
-                        , { onclick: function() {actions.onNavigateTo(itm.name, params)} }
+                        , { onclick: actions.onNavigateTo.bind(null, itm.name, params) }
                         , itm.name
                     )
                 )  
@@ -230,22 +239,26 @@ var view = (function(){
     function vwHome(model, actions) {
         return m("div"
             , "Home Page"
-            , " | ", m("a[href='https://www.google.com']", "Google")
+            , " | ", vwExternalLink()
         )
     }
 
     function vwLogin(model, actions) {
         return m("div"
             , "Login Page"
-            , " | ", m("a[href='https://www.google.com']", "Google")
+            , " | ", vwExternalLink()
         )
     }
 
     function vwItem(model, actions) {
-        return m("div", "Item Page - viewing item " + model.params.id
-            , " | "
-            , m("a[href='https://www.google.com']", "Google")
+        return m("div"
+            , "Item Page - viewing item " + model.params.id
+            , " | ", vwExternalLink()
         )
+    }
+
+    function vwExternalLink() {
+        return m("a[href='https://duckduckgo.com']", "DuckDuckGo")
     }
 
     return view;
@@ -267,7 +280,7 @@ function createActions(update) {
     function onNavigateTo(routeName, params) {
         update(function(model) {
             model.page = routeName
-            model.params = Object.assign(model.params, params)
+            Object.assign(model.params, params)
             return model
         })
     }
@@ -288,14 +301,12 @@ function createRouteResolver(model, actions) {
 
 /// Returns a function that modifies browser URL to reflect model
 function createRouteSync(settings) {
-        // {routeName -> route}
     var name2Route = settings.routesDesc.reduce(
             function(acc, itm) {
                 acc[itm.name] = itm.route;
                 return acc;
             }, {}
         )
-        // {route -> compiled-route}
         , routeCompile = settings.routesDesc.reduce(
             function(acc, itm) {
                 acc[itm.route] = pathToRegexp.compile(itm.route);

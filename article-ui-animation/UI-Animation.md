@@ -10,18 +10,19 @@ This is part of a [series of articles](Home) describing aspects of how I've come
     - "[Vanimation](#vanimation)"
 - [Vanimating Individual Elements](#animating-individual-elements)
 - [Vanimating Between Route Changes](#animating-between-route-changes)
+- [Is This Necessary?](#is-this-necessary)
 - [Does this Scale?](#does-this-scale)
 - Animation Libraries
     - [Anime.js](#animejs)
-    - GSAP
+    - GSAP(#gsap)
 
 ## Introduction
 
-In this article we'll build on our [basic app structure](Basic-Mithril-App-Structure) by adding animations. Specifically we'll develop a repeatable technique for animation, and look at animating individual UI elements as well as animating between route changes.
+In this article we'll build on our [basic app structure](Basic-Mithril-App-Structure) by adding animations (please read that article if you haven't already). Specifically we'll develop a repeatable technique for animation, and look at animating individual UI elements as well as animating between route changes.
 
 Articles I've come across on animation in Mithril are:
 - on the Mithril site: [Animation](https://mithril.js.org/animation.html)
-- in Leo's blog: [Velocity.js animations in Mithril](http://lhorie.github.io/mithril-blog/velocity-animations-in-mithril.html)
+- in Leo Horie's Mithril blog: [Velocity.js animations in Mithril](http://lhorie.github.io/mithril-blog/velocity-animations-in-mithril.html)
 
 The existing art in these is to hook into lifecycle events of a component/vnode, to get its underlying DOM node and to apply CSS to it, or to pass that DOM node to an animation library to do its thing.
 
@@ -59,6 +60,14 @@ Vanimating an individual UI element follows directly from our strategy above: fo
 
 Vanimating between route changes is something we get "for free" for [how we handle routing](../Basic-Mithril-App-Structure.md#routing): namely, since we represent route changes as model changes and then render the model, vanimating between routes is exactly like vanimating individual elements. On a route change we exit-vanimate the current view, update `model` with the new route, enter-vanimate the new view. Look for the whimsical "**use case: switch route**" demo in libraries listed in the [Animation Libraries](#animation-libraries) section.
 
+## Is This Necessary?
+
+Absolutely not -- we don't need to use an animation library, and even if we do we don't need to "vanimate" objects as we do here. We could use a library, give it a DOM node, and let it do its thing (as we do in [Drag-and-Drop](Drag-and-Drop)); we could rig up our own timer-based animations if our use-case doesn't justify loading an animation library, and finally we could use CSS-based animations.
+
+In fact in modern browsers CSS3 [animatable properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animated_properties) are so extensive and capable we likely don't need an animation library.
+
+That said, a library can give us better control and feedback of animations, if that's something we could use.
+
 ## Does this Scale?
 
 Good question; remains to be seen. If anything Mithril's performance in the [dbmonster demo](http://cdn.rawgit.com/MithrilJS/mithril.js/master/examples/dbmonster/mithril/index.html) bodes well for our approach.
@@ -72,6 +81,8 @@ In this section we'll consider specific animation libraries:
 
 ### Anime.js
 
-Anime.js is a ~ 11k library with what seems a wealth of features. See [Anime.js](AnimeJS)
+Anime.js is a ~ 11k library with a wealth of features. For examples of using it with Mithril, see [Anime.js](AnimeJS)
 
 ### GSAP
+
+(TBD)

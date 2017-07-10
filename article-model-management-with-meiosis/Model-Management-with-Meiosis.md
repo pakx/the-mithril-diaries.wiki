@@ -22,17 +22,14 @@ In prior articles in this series we've derived a [Basic Mithril App Structure](B
 
 As a reminder our basic app structure, detailed [here](Basic-Mithril-App-Structure), boils down to this:
 
-```
+```javascript
 // Create separate model, actions, view
 var model = createModel()               // model-object
     , actions = createActions(model)    // actions-object
     , view = function(){...}            // view-function
 
 // Wire them together
-window.addEventListener("DOMContentLoaded", function(){
-    m.mount(document.body, view(model, actions))
-})
-
+m.mount(document.body, view(model, actions))
 ```
 
 ## Adding Meiosis
@@ -41,7 +38,7 @@ Adding Meiosis for model-management is straightforward, at least in the sense of
 
 ###### Code Listing: basic setup
 
-```
+```javascript
 // Create separate model, actions, view + Meiosis boilerplate
 var model = createModel()               // model-object
     , update = m.stream()               // stream of updates
@@ -52,17 +49,14 @@ var model = createModel()               // model-object
     , view = function(){...}            // view-function
 
 // Wire them together
-window.addEventListener("DOMContentLoaded", function(){
-    models.map(function(model) {m.render(document.body, view(model, actions))})
-})
-
+models.map(function(model) {m.render(document.body, view(model, actions))})
 ```
 
 ## Using `actions`
 
-While without Meiosis `actions` closures over `model`, with Meiosis it closures over the `update` stream set up by Meiosis boilerplate. If a method `actions.onButtonClick()` needs to increment a property `model.clickCount`, here's how to do it:
+While without Meiosis `actions` closures over `model`, with Meiosis it closures over the `update` stream set up by Meiosis boilerplate. If a method `actions.onButtonClick()` needs to increment a property `model.clickCount`, here's how we'd do it:
 
-```
+```javascript
 //...
 
 function createActions(update) {
@@ -87,7 +81,7 @@ Using Meiosis let's rebuild our sample app from Basic Mithril App Structure [put
 Here's the HTML. Note the `http://.../stream.js` script reference.
 
 ###### Code Listing: HTML template
-```
+```html
 <!--index.html-->
 <!DOCTYPE html>
 <html>
@@ -108,10 +102,12 @@ And here's `app.js`:
 
 ###### Code Listing: Meiosis for model-management
 
-```
+```javascript
 // app.js
 
-window.addEventListener("DOMContentLoaded", function(){
+window.addEventListener("DOMContentLoaded", main)
+
+function main(){
     var model = createModel()
         , update = m.stream()
         , models = m.stream.scan(
@@ -120,7 +116,7 @@ window.addEventListener("DOMContentLoaded", function(){
         , actions = createActions(update)
 
     models.map(model => m.render(document.body, view(model, actions)))
-})
+}
 
 function createModel() {
     return {
@@ -143,9 +139,11 @@ function createActions(update) {
     }
 }
 
-function view(model, actions) {
+var view = (function() {
 
-    return vwApp(model, actions)
+    function view(model, actions) {
+        return vwApp(model, actions)
+    }
   
     function vwApp(model, actions) {
         return m(".app"
@@ -173,12 +171,15 @@ function view(model, actions) {
     function vwFooter() {
         return m(".footer", "(FOOTER)")
     }
-}
+    
+    return view
+})()
 ```
 
 Notice that our basic app structure is still the same, we still have unidirectional data flow, and we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
 
-(For a Flems version of this example, see [here](https://goo.gl/GgwuJP))
+For a Flems version of this example, see [here](https://goo.gl/XHVgCG)
+For the src, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-management-with-meiosis)
 
 ## Odds-and-Ends
 
@@ -190,7 +191,7 @@ We could address this in different ways: a) modify `createActions()` to accept a
 
 From brief [discussion](https://gitter.im/foxdonut/meiosis?at=593c11c37503e2b7062d18bf) with foxdonut, Meiosis' creator, I'm persuaded to adopt the "c" option from above -- simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it, and let Mithril do its job of not re-rendering if not needed. Here's a sample snippet:
 
-```
+```javascript
 // ...
 
 function createActions(update, dataApi) {
@@ -215,7 +216,7 @@ function createActions(update, dataApi) {
 
 Of course, we don't need to nest `update`s physically and are free to rearrange that code -- perhaps with promises, or with an ordinary `setTimeOut(..., 0)` like so:
 
-```
+```javascript
 // ...
 
     function someOperation() {

@@ -124,7 +124,7 @@ Notice that the returned function a) gets from `model` the "page" to navigate to
 
 Here's our version of [Mithril Router](https://github.com/foxdonut/meiosis/wiki/Mithril-Router).
 
-For a Flems version, see [here](http://yep.it/ymhrzq)
+For a Flems version, see [here](https://goo.gl/fZTekk)
 
 for the src, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-and-route-management-with-meiosis)
 
@@ -141,7 +141,7 @@ _(Note: path-to-regexp-js is usually included via npm. Here we use a version fro
     <meta name="viewport" content="width=device-width">
     <script src="https://unpkg.com/mithril@1.1.1/mithril.js"></script>
     <script src="https://unpkg.com/mithril@1.1.1/stream/stream.js"></script>
-    <script src="https://cdn.rawgit.com/pakx/07e239842cf6bea44b71e39d200a6797/raw/80133992acab1071f32120d71934bf2facd5bf70/path-to.regexp.js"></script>
+    <script src="https://rawgit.com/pakx/07e239842cf6bea44b71e39d200a6797/raw/73a47411a11446e35db74cc9702f7c32e2fe44a8/path-to.regexp.js"></script>
     <link rel="stylesheet" type="text/css" href="app.css">
     <title>Routing w/ Meiosis</title>
 </head>
@@ -340,7 +340,7 @@ path-to-regexp.js is usually installed via npm, then require-d as a CommonJS mod
 
 ### So Why Use `m.route`?
 
-Good point -- it's using Mithril's `m.route()` that has us fiddle with `stub` and `noRender`, plus use an additional library such as `path-to-regexp` to build routes. As Meiosis documentation discusses in [Universal Router](https://github.com/foxdonut/meiosis/wiki/Universal-Router), we could obviate both by using a different routing library. That said ... my preference is to continue to use `m.route()`: one of the reasons I found Mithril attractive was due it being small and "complete" -- auto-redraw, routing, XHR -- and I'm loathe to add more libraries due minor annoyances.
+Good point -- it's using Mithril's `m.route()` that has us fiddle with `stub` and `noRender`, plus use an additional library such as `path-to-regexp` to build routes. As Meiosis documentation discusses in [Universal Router](https://github.com/foxdonut/meiosis/wiki/Universal-Router), we could obviate both by using a different routing library. That said ... my preference is to continue to use `m.route()`: one of the reasons I originally found Mithril attractive was due it being small and "complete" -- auto-redraw, routing, XHR -- and I'm loathe to add more libraries due minor annoyances.
 
 ## TLDR / Conclusion
 

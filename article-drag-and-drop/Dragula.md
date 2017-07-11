@@ -141,7 +141,7 @@ Here's a Flems of [Gallery 2](https://goo.gl/iHGCjg)
 
 ## Gallery 3: configuring a toolbar
 
-Here we look at a more real-world-ish scenario: configuring a toolbar with buttons. This demo is entirely unnecessary, is here for entertainment, and for needing explanation is presented here as a fait accompli.
+Here we look at a more real-world-ish scenario: configuring a toolbar with buttons. This demo is entirely unnecessary, is here for entertainment, and for needing no explanation is presented here as a fait accompli.
 
 ...
 

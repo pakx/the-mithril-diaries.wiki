@@ -668,5 +668,3 @@ var model = createModel()               // model-object
 // Wire them together
 m.mount(document.body, view(model, actions))
 ```
-
-Of different ways to structure an app, this is one that's served me well ... thus far.

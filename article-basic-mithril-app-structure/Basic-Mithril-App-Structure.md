@@ -321,7 +321,7 @@ Notice the sequence of events, and the resulting unidirectional data flow:
 
 ... and we're back to step 1!
 
-![Unidirectional Data Flow](images/unidirectional-data-flow.png "Unidirectional data flow")
+![Unidirectional Data Flow](/article-basic-mithril-app-structure/images/unidirectional-data-flow.png "Unidirectional data flow")
 
 ## Routing
 

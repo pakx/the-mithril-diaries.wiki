@@ -1,4 +1,7 @@
 # Basic App Structure
+
+This is PART III of the article on [Basic App Structure](Basic-Mithril-App-Structure).
+
 ## PART III: odds-and-ends
 
 - [No components, like, *really*?](#no-components-like-really)
@@ -22,7 +25,7 @@ My current thinking is yes, everything -- both domain data (items, users, what h
 
 ## Testability
 
-Note that the `model`-`actions` pair (or as in our case above the `actions` object that closures over `model`) makes for fabulously easy testing: we create an initial model, create an actions object ... then call various methods of the `actions` object and check that the model is mutated as we expect. No view involved.
+Note that the `model`-`actions` pair (or as in our case above the `actions` object that closures over `model`) makes for fabulously easy testing: we create an initial model, create an actions object ... then call various methods of the `actions` object and check that the model is mutated as we expect. No view involved, and we don't rely on view-component lifecycle events to "drive" the app.
 
 ## Immutability?
 
@@ -154,7 +157,7 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
         return vwApp
     }
     ```
-    Whether `viewMgr` needs access to `model` and `actions` depends on our specific scenario. Note that here we pass them to `createView()` as `mdl` and `acts` so their names don't clash with names of params to `vwApp()`. Here clashing isn't the issue -- the outer-scope variables would be shadowded. It's to minimize the chance that we meant to but don't pass `model` to a sub-view, so the sub-view uses the "model" in the outer scope (i.e. the arg passed to `createView`), which would still workfor referencing the same model, but would be working for the wrong reasons.
+    Whether `viewMgr` needs access to `model` and `actions` depends on our specific scenario. Note that we pass them to `createView()` as `mdl` and `acts` so their names don't clash with names of params to `vwApp()`. Here clashing isn't the issue -- the outer-scope variables would be shadowded. It's to minimize the chance that we meant to but don't pass `model` to a sub-view, so the sub-view uses the "model" in the outer scope (i.e. the arg passed to `createView`), which would still work for referencing the same model, but would be working for the wrong reasons.
 
 ## Using ES6 Modules
 

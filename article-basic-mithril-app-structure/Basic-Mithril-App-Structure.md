@@ -207,7 +207,9 @@ function createView() {
 }
 ```
 
-<div style="border:1px solid black;padding:1em;">
+<hr>
+
+NOTE:
 Prior versions of this article showed the view created by/contained in an IFFE, as below. The `createView()` we now use is more versatile, and is congruent with other `create...()` functions, but the IFFE form is still effective, and is still used in some examples in other articles.
 
 ```javascript
@@ -223,7 +225,6 @@ var view = (function() {
     return vwApp
 })()
 ```
-</div>
 
 ## **Actions**: consolidated app actions
 

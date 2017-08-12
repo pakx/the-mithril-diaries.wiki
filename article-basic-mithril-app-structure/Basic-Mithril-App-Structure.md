@@ -207,6 +207,24 @@ function createView() {
 }
 ```
 
+<div style="border:1px solid black;padding:1em;">
+Prior versions of this article showed the view created by/contained in an IFFE, as below. The `createView()` we now use is more versatile, and is congruent with other `create...()` functions, but the IFFE form is still effective, and is still used in some examples in other articles.
+
+```javascript
+function main() {
+    var model = createModel()
+        , actions = createActions(model)
+
+    m.mount(document.body, view(model, actions))
+}
+// ...
+var view = (function() {
+    function vwApp() {/*...*/}
+    return vwApp
+})()
+```
+</div>
+
 ## **Actions**: consolidated app actions
 
 See that `model.clickCount += 1` in the preceding code? That's app behavior/logic, and similar to what we did with `view()` let's extract/consolidate that too into a single entity. Since these actions operate on the model, and we'd like to pass in a model as we do with `view()`, let's set up something to allow for that:

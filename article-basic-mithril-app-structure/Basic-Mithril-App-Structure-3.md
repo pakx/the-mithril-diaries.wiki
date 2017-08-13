@@ -13,7 +13,9 @@ This is PART III of the article on [Basic App Structure](Basic-Mithril-App-Struc
 - [App-Structure Variations](#app-structure-variations)
 - [Using ES6 Modules](#using-es6-modules)
 - [Does this Scale?](#does-this-scale)
-- [Extended Example: Hacker News App](#extended-example-hacker-news-app)
+- Extended Examples
+    - [Hacker News App](#hacker-news-app)
+    - [Mithril Real World](#mithril-real-world)
 
 ## No components, like, *really*?
 
@@ -167,8 +169,17 @@ Using a module-ing system is a useful addition, and we may as well use ES6 modul
 
 (In short, yes. Reasoning/examples TBD.)
 
-## Extended Example: Hacker News App
+## Extended Examples
 
-See [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic) for a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that is route-aware/uses `m.route()`, uses initial settings, accesses external resources, and is structured just as we've explored here. The following image shows its code outline.
+### Hacker News App
+
+This is a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that is route-aware/uses `m.route()`, uses initial settings, accesses external resources, and is structured just as we've explored here.
+
+See [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic).
+
+The following image shows its code outline.
 
 ![Mithril-HN-Basic code outline](/pakx/the-mithril-diaries/wiki/article-basic-mithril-app-structure/images/mithril-hn-basic-outline.PNG "Mithril-HN-Basic code outline")
+
+### Mithril Real World
+(TBD)

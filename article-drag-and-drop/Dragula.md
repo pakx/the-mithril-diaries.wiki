@@ -1,10 +1,10 @@
 # Dragula
 
-![Dragula Logo](images/dragula-logo.png "Dragula Logo")
+![Dragula Logo](./images/dragula-logo.png "Dragula Logo")
 
 This is part of a [series of articles](Home) describing aspects of how I've come to use [Mithril](https://mithril.js.org/). This is not a basic Mithril tutorial -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
 
-This specific article explores using [Dragula](https://github.com/bevacqua/dragula/) as a drag-and-drop library for Mithril [Drag-and-Drop](Drag-and-Drop). We'll be building on our [Basic Mithril App Structure](Basic-Mithril-App-Structure), so please read that article if you haven't already.
+This specific article explores using [Dragula](https://github.com/bevacqua/dragula/) as a drag-and-drop library for Mithril [Drag-and-Drop](Drag-and-Drop). We'll be building on our [Basic App Structure](Basic-Mithril-App-Structure), so please read that article if you haven't already.
 
 ## Table of Contents
 
@@ -47,7 +47,7 @@ As mentioned above Dragula, like other drag-and-drop libraries, works by managin
 
 The object returned to from a `dragula(...)` call is called a "drake" (cute!), which exposes properties for additional control.
 
-![Properties of `dragula()`-returned drake](images/drake-properties.png "Properties of `dragula()`-returned drake")
+![Properties of `dragula()`-returned drake](./images/drake-properties.png "Properties of `dragula()`-returned drake")
 
 See that `drake.on(type, listener)`? That's how we get all sorts of interesting information about a drag operation. Docs [here](https://github.com/bevacqua/dragula#drakeon-events).
 
@@ -134,7 +134,7 @@ In this demo we'll start with the same two lists as in the previous one, then re
 
 ... and use information it provides to keep our model in sync. Here too we don't capture a drake reference because we don't do anything with it after initial setup.
 
-Notice that drag/drop is processed just like any other UI event: there's a call into `actions` → which modifies `model` → which is rendered by `view`.
+Notice that drag/drop is processed just like any other UI event: drag/drop calls into `actions` → which modifies `model` → which is rendered by `view`.
 
 Here's a Flems of [Gallery 2](https://goo.gl/iHGCjg)
 <br/>Here's the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/drag-and-drop/dragula/gallery-2-sync-model)
@@ -147,7 +147,7 @@ Here we look at a more real-world-ish scenario: configuring a toolbar with butto
 
 OK, actually, a few notes:
 
-- the app structure follows our general pattern, except `view()` is generated via a `createView(model, actions)` function than the IFFE construct we've been using thus far. This is because some of the ui-behavior-handling code is verbose enough to offload to a separate object, mostly to keep view functions uncluttered. This separate object is called a "view-manager" and is wired up as follows:
+- the app structure follows our general pattern, except some of the ui-behavior-handling code is verbose enough to offload to a separate object, mostly to keep view functions uncluttered. We'll refer to this separate object as a "view-manager," wired up as follows:
 
     ```javascript
     function createView(mdl, acts) {
@@ -165,9 +165,7 @@ OK, actually, a few notes:
 
     That `createViewManager()` takes the same arguments as `createView()` is a strong indicator that ceteris paribus its code could be merged into `createView()`. It could also be merged with `actions`, except it has view-concern code dealing with `document.body`, etc.
     
-    Thus in this example we take a middle path: `viewMgr` encapsulates view-behavior, but also modifies `model.viewstate` directly. Consequently `actions` exposes fewer methods, such as `onDlgOK()` which in a real app potentially affect non-viewstate portions of `model`.
-
-    If we used a module system, such as ES6 modules, our code layout would be different but we'd still have the usual suspects: model, view, viewManager, actions, etc.
+    Thus in this example we take a middle path: `viewMgr` encapsulates view-behavior, but in some cases also modifies `model.viewstate` directly. Consequently `actions` exposes fewer methods, such as `onDlgOK()` which in a real app potentially affect non-viewstate portions of `model`.
 
 - we make 2 `dragula()` calls: one to manage the config dialog being dragged around by its titlebar, another to manage toolbuttons dragged onto or off the toolbar. This time we do store drake references (in `model.viewstate`) for later use.
 

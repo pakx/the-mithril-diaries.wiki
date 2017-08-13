@@ -12,7 +12,7 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 
 ## Introduction
 
-In this article we'll build on our [basic app structure](Basic-Mithril-App-Structure) by adding drag-and-drop (please read that article if you haven't already). Specifically we'll look to find or to develop a repeatable technique for implementing drag-and-drop.
+In this article we'll look into using drag-and-drop with Mithril. Specifically we'll look to find or to develop a repeatable technique for implementing drag-and-drop. We'll be building on our [basic app structure](Basic-Mithril-App-Structure), so please read that article if you haven't already.
 
 Examples I've come across of drag-and-drop in Mithril are:
 - in the "[awesome-Mithril](https://github.com/orbitbot/awesome-mithril)" repo

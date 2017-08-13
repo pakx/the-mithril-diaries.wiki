@@ -1,6 +1,6 @@
 # Dragula
 
-![Dragula Logo](./images/dragula-logo.png "Dragula Logo")
+![Dragula Logo](/pakx/the-mithril-diaries/wiki/article-drag-and-drop/images/dragula-logo.png "Dragula Logo")
 
 This is part of a [series of articles](Home) describing aspects of how I've come to use [Mithril](https://mithril.js.org/). This is not a basic Mithril tutorial -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
 
@@ -47,7 +47,7 @@ As mentioned above Dragula, like other drag-and-drop libraries, works by managin
 
 The object returned to from a `dragula(...)` call is called a "drake" (cute!), which exposes properties for additional control.
 
-![Properties of `dragula()`-returned drake](./images/drake-properties.png "Properties of `dragula()`-returned drake")
+![Properties of `dragula()`-returned drake](/pakx/the-mithril-diaries/wiki/article-drag-and-drop/images/drake-properties.png "Properties of `dragula()`-returned drake")
 
 See that `drake.on(type, listener)`? That's how we get all sorts of interesting information about a drag operation. Docs [here](https://github.com/bevacqua/dragula#drakeon-events).
 

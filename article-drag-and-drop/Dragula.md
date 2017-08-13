@@ -64,7 +64,7 @@ To set things up we'll need to include Dragula's javascript code + its CSS, both
     <meta charset="utf-8">
     <title>mithril + dragula: gallery-1</title>
     <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/mithril/1.1.1/mithril.min.js"></script>
+        src="https://unpkg.com/mithril/mithril.js"></script>
     <script
         src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.2/dragula.min.js"></script>
     <link rel="stylesheet" type="text/css"
@@ -143,28 +143,12 @@ Here's a Flems of [Gallery 2](https://goo.gl/iHGCjg)
 
 Here we look at a more real-world-ish scenario: configuring a toolbar with buttons. This demo is entirely unnecessary, is here for entertainment, and for needing no explanation is presented here as a fait accompli.
 
-...
-
 OK, actually, a few notes:
 
-- the app structure follows our general pattern, except some of the ui-behavior-handling code is verbose enough to offload to a separate object, mostly to keep view functions uncluttered. We'll refer to this separate object as a "view-manager," wired up as follows:
-
-    ```javascript
-    function createView(mdl, acts) {
-        var viewMgr = createViewManager(mdl, acts)
-
-        function view(model, actions) {...}
-        
-        // more view functions ...
-
-        return view
-    }
-    ```
-
-    ("View-helper" is another term for this object, except I prefer "manager". Cue joke that if you don't know what to do with somebody make that person a manager.)
+- the app structure follows our general pattern, except some of the ui-behavior-handling code is verbose enough to offload to a separate object -- a "view manager" -- mostly to keep view functions uncluttered. (See [App-Structure Variations](Basic-Mithril-App-Structure-3#app-structure-variations))
 
     That `createViewManager()` takes the same arguments as `createView()` is a strong indicator that ceteris paribus its code could be merged into `createView()`. It could also be merged with `actions`, except it has view-concern code dealing with `document.body`, etc.
-    
+
     Thus in this example we take a middle path: `viewMgr` encapsulates view-behavior, but in some cases also modifies `model.viewstate` directly. Consequently `actions` exposes fewer methods, such as `onDlgOK()` which in a real app potentially affect non-viewstate portions of `model`.
 
 - we make 2 `dragula()` calls: one to manage the config dialog being dragged around by its titlebar, another to manage toolbuttons dragged onto or off the toolbar. This time we do store drake references (in `model.viewstate`) for later use.

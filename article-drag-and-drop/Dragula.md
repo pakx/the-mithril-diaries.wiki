@@ -175,7 +175,7 @@ OK, actually, a few notes:
     }
     ```
 
-    ... or even with SVG, it's less exciting but far simpler to effect that with a CSS animation as in the example.
+    ... or even with SVG, it's far simpler if less exciting to effect that with a CSS animation as in the example.
 
 Here's a Flems of [Gallery 3](http://yep.it/mnljfo)
 <br/>Here's the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/drag-and-drop/dragula/gallery-3-configuring-a-toolbar)

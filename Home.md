@@ -1,12 +1,16 @@
 # Welcome to the-mithril-diaries wiki!
 
-This is a series of articles describing aspects of how I've come to use [Mithril](https://mithril.js.org/), and of collating/developing patterns-of-use. Recorded here mostly for my reference. Please use the table of contents below or the sidebar at right to navigate through articles.
+This is a series of articles describing aspects of how I've come to use [Mithril](https://mithril.js.org/), and of collating/developing patterns-of-use. Recorded here mostly for my reference.
+
+These are not basic Mithril tutorials -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
+
+If you have comments or questions please start an [issue](https://github.com/pakx/the-mithril-diaries/issues)
 
 ## Table of Contents
 
 - [Finding Mithril](Finding-Mithril)
-- _Why Mithril (TBD)_
 - [Coming from Elm](Coming-From-Elm)
+- _Why Mithril (TBD)_
 - [Basic App Structure](Basic-Mithril-App-Structure)
 - _foxdonut's "Meiosis" (TBD)_
 - [Model-Management with Meiosis](Model-Management-with-Meiosis)

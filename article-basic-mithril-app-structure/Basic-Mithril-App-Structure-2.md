@@ -245,7 +245,7 @@ Here's a  [Flems version of this code](http://tinyurl.com/ybphlaud).
 Points to keep in mind:
 
 - sync-ing route-to-model starts with routeResolver-`onmatch()` calling `actions.onNavigateTo(...)` with arguments. What we pass as arguments depends on our routes and needs -- in our examples above it suffices to pass a "path.name" since for us they're unique. We could have passed in "path.route" as well. The rule of thumb is to pass in something, even an artificial, generated value, that lets `onNavigateTo()` uniquely identify the route, and thereby figure out expected params and set model state.
-<br/><br/>BTW, while it's possible for `actions.onNavigateTo()` to get route information by calling `m.route.get()` directly, we pass in that information so as to keep our Mithril-aware code, here `RouteResolver`, cohesive and decoupled from our Mithril-agnostic code, here `actions.onNavigateTo()`.
+<br/><br/>BTW, while it's possible for `actions.onNavigateTo()` to get route information by calling `m.route.get()` directly, we pass in that information so as to keep our Mithril-aware code, here `createRouteResolver`, cohesive and decoupled from our Mithril-agnostic code, here `actions.onNavigateTo()`.
 
 ----------
 Continue to [PART III](Basic-Mithril-App-Structure-3)

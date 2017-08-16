@@ -15,7 +15,7 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 
 ## Introduction
 
-In prior articles in this series we looked at combining our [Basic Mithril App Structure](Basic-Mithril-App-Structure) with [Meiosis for model management](Model-Management-with-Meiosis). Please read those articles if you haven't already. In this article we'll look at using Meiosis for route-management as well.
+In prior articles in this series we looked at combining our [Basic App Structure](Basic-Mithril-App-Structure) with [Meiosis for model management](Model-Management-with-Meiosis). Please read those articles if you haven't already. In this article we'll look at using Meiosis for route-management as well.
 
 Meiosis route-management has just 2 fundamental aspects: when the browser-navigated-to route changes, we modify the model to reflect that; when the the model changes to indicate a route to navigate to, we modify the browser-displayed route to reflect _that_. We already get the first aspect "for free" with the way we handle [routing in our basic app structure](Basic-Mithril-App-Structure#routing); the second aspect is handled by an additional piece of Meiosis boilerplate (namely `routeSync`, explained later).
 
@@ -44,7 +44,8 @@ var settings = {
     , model = createModel(settings)
     , update = m.stream()
     , actions = createActions(update)
-    , routeResolver = createRouteResolver(model, actions)
+    , view = createView()
+    , routeResolver = createRouteResolver(model, actions, view)
     , models = m.stream.scan(
         function(mdl, mdlUpdate) {return mdlUpdate(mdl)}, model, update
     )
@@ -179,6 +180,7 @@ function main() {
         , model = createModel(settings)
         , update = m.stream()
         , actions = createActions(update)
+        , view = createView()
         , routeResolver = createRouteResolver(model, actions)
         , models = m.stream.scan(
             function(mdl, mdlUpdate) {return mdlUpdate(mdl)}, model, update
@@ -193,9 +195,9 @@ function main() {
     models.map(function(model) {m.render(document.body, view(model, actions))})
 }
 
-var view = (function(){
+function createView(){
     
-    function view(model, actions) {
+    function vwApp(model, actions) {
         return m(".app"
             , vwNav(model, actions)
             , vwPage(model, actions)
@@ -226,7 +228,7 @@ var view = (function(){
         )
 
         function isActive(page) {
-            return model.page == page ? ".active" : "";
+            return model.page == page ? ".active" : ""
         }
     }
 
@@ -261,8 +263,8 @@ var view = (function(){
         return m("a[href='https://duckduckgo.com']", "DuckDuckGo")
     }
 
-    return view;
-})()
+    return vwApp
+}
 
 function createModel(settings) {
     return {

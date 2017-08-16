@@ -2,8 +2,8 @@ Contents
 
 - [Home](Home)
 - [Finding Mithril](Finding-Mithril)
-- _Why Mithril (TBD)_
 - [Coming from Elm](Coming-From-Elm)
+- _Why Mithril (TBD)_
 - [Basic App Structure](Basic-Mithril-App-Structure)
 - _foxdonut's "Meiosis" (TBD)_
 - [Model-Management with Meiosis](Model-Management-with-Meiosis)

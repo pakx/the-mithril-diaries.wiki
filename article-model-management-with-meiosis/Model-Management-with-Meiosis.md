@@ -6,7 +6,7 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
-- [Basic Mithril App Structure](#basic-mithril-app-structure)
+- [Basic App Structure](#basic-mithril-app-structure)
 - [Adding Meiosis](#adding-meiosis)
 - [Using `actions`](#using-actions)
 - [Sample App](#sample-app)
@@ -16,9 +16,9 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 
 ## Introduction
 
-In prior articles in this series we've derived a [Basic Mithril App Structure](Basic-Mithril-App-Structure), and have looked at motivations for Meiosis (TODO: add link, foxdonut's "Meiosis" pattern). While Meiosis' own [documentation](https://github.com/foxdonut/meiosis/wiki) explores using it in various scenarios, in this article we'll look at using it with our basic app structure.
+In prior articles in this series we've derived a [Basic App Structure](Basic-Mithril-App-Structure), and have looked at motivations for Meiosis (TODO: add link, foxdonut's "Meiosis" pattern). While Meiosis' own [documentation](https://github.com/foxdonut/meiosis/wiki) explores using it in various scenarios, in this article we'll look at using it with our basic app structure.
 
-## Basic Mithril App Structure
+## Basic App Structure
 
 As a reminder our basic app structure, detailed [here](Basic-Mithril-App-Structure), boils down to this:
 
@@ -61,10 +61,10 @@ While without Meiosis `actions` closures over `model`, with Meiosis it closures 
 
 function createActions(update) {
     return {
-        onButtonClick : onButtonClick
+        inIncrease : inIncrease
         // more exported methods ...
     }
-    function onButtonClick() {
+    function inIncrease() {
         update(function(model) {
             model.clickCount += 1
             return model
@@ -76,7 +76,7 @@ function createActions(update) {
 
 ## Sample App
 
-Using Meiosis let's rebuild our sample app from Basic Mithril App Structure [putting it all together](Basic-Mithril-App-Structure#code-listing-putting-it-all-together): specifically, a sample app that displays a header, a footer, a _"Hello World"_ message, a button, and a count of the number of times the button is clicked. Clicking the button will also redisplay the message in caps.
+Using Meiosis let's rebuild our sample app from Basic App Structure [putting it all together](Basic-Mithril-App-Structure#code-listing-putting-it-all-together): specifically, a sample app that displays a header, a footer, a _"Hello World"_ message, a button, and a count of the number of times the button is clicked. Clicking the button will also redisplay the message in caps.
 
 Here's the HTML. Note the `http://.../stream.js` script reference.
 
@@ -114,6 +114,7 @@ function main(){
             (mdl, mdlUpdate) => mdlUpdate(mdl), model, update
         )
         , actions = createActions(update)
+        , view = createView()
 
     models.map(model => m.render(document.body, view(model, actions)))
 }
@@ -127,10 +128,10 @@ function createModel() {
 
 function createActions(update) {
     return {
-        onButtonClick: onButtonClick
+        inIncrease: inIncrease
     }
 
-    function onButtonClick() {
+    function inIncrease() {
         update(function(model) {
             model.clickCount += 1 
             model.msg = model.msg.toUpperCase()
@@ -139,12 +140,8 @@ function createActions(update) {
     }
 }
 
-var view = (function() {
+function createView() {
 
-    function view(model, actions) {
-        return vwApp(model, actions)
-    }
-  
     function vwApp(model, actions) {
         return m(".app"
             , vwHeader()
@@ -162,7 +159,7 @@ var view = (function() {
             , m(".msg", model.msg)
             , m(".clickCount", model.clickCount)
             , m("button"
-                , { onclick: actions.onButtonClick }
+                , { onclick: actions.inIncrease }
                 , "Click Me"
             )
         )
@@ -172,14 +169,14 @@ var view = (function() {
         return m(".footer", "(FOOTER)")
     }
     
-    return view
-})()
+    return vwApp
+}
 ```
 
 Notice that our basic app structure is still the same, we still have unidirectional data flow, and we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
 
 For a Flems version of this example, see [here](https://goo.gl/XHVgCG)
-For the src, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-management-with-meiosis)
+<br/>See here for the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-management-with-meiosis)
 
 ## Odds-and-Ends
 

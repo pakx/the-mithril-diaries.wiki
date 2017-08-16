@@ -11,6 +11,7 @@ This article is split into 3 parts, as follows:
 - [**View**: single-point-of-entry idempotent view](#view-single-point-of-entry-idempotent-view)
 - [**Actions**: consolidated app actions](#actions-consolidated-app-actions)
 - [Putting It All Together](#putting-it-all-together)
+    - [Code Listing: putting it all together](#code-listing-putting-it-all-together)
 
 ## [PART II: routing](Basic-Mithril-App-Structure-2)
 
@@ -31,6 +32,31 @@ For SPAs what I've come to prefer is *centralized* data and logic, which is what
 - a single entity that consolidates app behavior
 
 *(Unidirectional data-flow is a sine qua non)*
+
+What we'll end up with is an app structure that has 3 clearly-separated concerns -- model, view, actions -- that are then recombined in near-formulaic manner à la Elm:
+
+```elm
+-- Main.elm
+module Main exposing (..)
+
+import Html
+
+import Effekts exposing (..)
+import Init exposing (init)
+import Types exposing (..)
+import Update exposing (..)
+import View exposing (view)
+
+
+main : Program Never Model Msg
+main =
+    Html.program
+        { init = init
+        , update = update
+        , view = view
+        , subscriptions = subscriptions
+        }
+```
 
 To see these ideas in action we'll build a small app which has our 3 usual concerns: managing data, displaying a user interface, exposing defined behavior. Specifically our sample app will display a UI consisting of a header, a footer, a *"Hello World"* message, a button, and a count of the number of times the button is clicked. Clicking the button will also redisplay the message in caps.
 
@@ -209,8 +235,7 @@ function createView() {
 
 <hr>
 
-NOTE:
-Prior versions of this article showed the view created by/contained in an IFFE, as below. The `createView()` we now use is more versatile, and is congruent with other `create...()` functions, but the IFFE form is still effective, and is still used in some examples in other articles.
+*NOTE: Prior versions of this article showed the view created by/contained in an IFFE, as below. The `createView()` we now use is more versatile, and is congruent with other `create...()` functions, but the IFFE form is also effective and is still used in some examples in other articles.*
 
 ```javascript
 function main() {

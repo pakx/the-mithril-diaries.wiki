@@ -7,9 +7,14 @@ This article is split into 3 parts, as follows:
 ## PART I: deriving the basic app structure
 
 - [Introduction](#introduction)
+    - [Code Listing: Elm app structure](#code-listing-elm-app-structure)
+    - [Code Listing: HTML template](#code-listing-html-template)
 - [**Model**: single app-level model](#model-single-app-level-model)
+    - [Code Listing: `model` + everything else](#code-listing-model-everything-else)
 - [**View**: single-point-of-entry idempotent view](#view-single-point-of-entry-idempotent-view)
+    - [Code Listing: `model` + `view` + everything else](#code-listing-model-view-everything-else)
 - [**Actions**: consolidated app actions](#actions-consolidated-app-actions)
+    - [Code Listing: ... `actions`](#code-listing-actions)
 - [Putting It All Together](#putting-it-all-together)
     - [Code Listing: putting it all together](#code-listing-putting-it-all-together)
 
@@ -35,6 +40,7 @@ For SPAs what I've come to prefer is *centralized* data and logic, which is what
 
 What we'll end up with is an app structure that has 3 clearly-separated concerns -- model, view, actions -- that are then recombined in near-formulaic manner à la Elm:
 
+###### Code Listing: Elm app structure
 ```elm
 -- Main.elm
 module Main exposing (..)
@@ -101,6 +107,7 @@ var model = {
 
 That in hand, here's a first pass at UI-rendering JavaScript. (We're using Mithril's `m.mount()`, which automatically redraws the UI. Remember that it needs to be passed a [component](https://mithril.js.org/#components) rather than a [vnode](https://mithril.js.org/vnodes.html).
 
+###### Code Listing: `model` + everything else
 ```javascript
 // app.js
 var model = {
@@ -179,6 +186,7 @@ We can see immediately that `view()` can be made more modular, and broken out in
 
 While we're at it let's also pass that app-model into the view function (to then pass as necessary to sub-views) so that the view operate on passed-in data rather than reach out and access a global variable. Thus we now have:
 
+###### Code Listing: `model` + `view` + everything else
 ```javascript
 // app.js
 
@@ -255,6 +263,7 @@ var view = (function() {
 
 See that `model.clickCount += 1` in the preceding code? That's app behavior/logic, and similar to what we did with `view()` let's extract/consolidate that too into a single entity. Since these actions operate on the model, and we'd like to pass in a model as we do with `view()`, let's set up something to allow for that:
 
+###### Code Listing: ... `actions`
 ```javascript
 // ...
 

@@ -163,7 +163,9 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
 
 ## Using ES6 Modules
 
-Using a module-ing system is a useful addition, and we may as well use ES6 modules since they're standard enough. At minimum I'd place each of model, actions, view concerns into separate modules, and export their respective `create...()` functions. In case of actions and view, modules ease the "pressure" of physically containing functions and sub-views inside a long factory function.
+Using a module-ing system is a useful addition, and we may as well use ES6 modules since they're standard enough. At minimum I'd place each of model, actions, view concerns into separate modules, and default-export their respective `create...()` functions. In case of actions and view, modules ease the "pressure" of physically containing functions and sub-views inside a long factory function.
+
+For a demo project of our basic app structure as ES6 modules, bundled using Rollup, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/app-structure-as-es6-modules)
 
 ## Does this Scale?
 

@@ -80,6 +80,8 @@ function createRouteResolver(model, actions, view) {
 
 function createView() {
 
+    return vwApp
+
     function vwApp(model, actions) {
         return m(".app"
             , vwHeader(model)
@@ -110,8 +112,6 @@ function createView() {
     function vwVegetables(model) {
         return m(".vegetables", "VEGETABLES")
     }
-
-    return vwApp
 }
 ```
 
@@ -190,6 +190,8 @@ function createRouteResolver(model, actions, view) {
 
 function createView() {
 
+    return vwApp
+
     function vwApp(model, actions) {
         return m(".app"
             , vwHeader(model)
@@ -233,8 +235,6 @@ function createView() {
             , m("", JSON.stringify(model.params))
         )
     }
-
-    return vwApp
 }
 ```
 

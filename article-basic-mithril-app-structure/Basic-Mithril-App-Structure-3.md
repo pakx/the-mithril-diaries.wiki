@@ -136,9 +136,10 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
     function createView(services) {
         var L10nMgr = services.L10nMgr
 
+        return vwApp
+
         function vwApp(model, actions) {/*...*/}
         // ... more
-        return vwApp
     }
     ```
 
@@ -154,9 +155,10 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
     function createView(mdl, acts) {
         var viewMgr = createViewManager(mdl, acts)
 
-        function vwApp(model, actions) {/*...*/}
-        // ...
         return vwApp
+
+        function vwApp(model, actions) {/*...*/}
+        // ... more
     }
     ```
     Whether `viewMgr` needs access to `model` and `actions` depends on our specific scenario. Note that we pass them to `createView()` as `mdl` and `acts` so their names don't clash with names of params to `vwApp()`. Here clashing isn't the issue -- the outer-scope variables would be shadowded. It's to minimize the chance that we meant to but don't pass `model` to a sub-view, so the sub-view uses the "model" in the outer scope (i.e. the arg passed to `createView`), which would still work for referencing the same model, but would be working for the wrong reasons.
@@ -165,7 +167,7 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
 
 Using a module-ing system is a useful addition, and we may as well use ES6 modules since they're standard enough. At minimum I'd place each of model, actions, view concerns into separate modules, and default-export their respective `create...()` functions. In case of actions and view, modules ease the "pressure" of physically containing functions and sub-views inside a long factory function.
 
-For a demo project of our basic app structure as ES6 modules, bundled using Rollup, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/app-structure-as-es6-modules)
+For a demo project of our basic app structure as ES6 modules, bundled using Rollup, with Mithril itself still served from a CDN, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/app-structure-as-es6-modules)
 
 ## Does this Scale?
 

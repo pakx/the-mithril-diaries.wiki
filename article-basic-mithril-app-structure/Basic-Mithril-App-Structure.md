@@ -182,7 +182,7 @@ function view() {
 }
 ```
 
-We can see immediately that `view()` can be made more modular, and broken out into sub-views. Let's do that, using a `createView()` factory function that subsumes those sub-views so they don't clutter the global namespace; note the `return vwApp` toward its end, which is the view-function it returns to us. (In [PART III](Basic-Mithril-App-Structure-3) we'll talk about using ES6 modules.)
+We can see immediately that `view()` can be made more modular, and broken out into sub-views. Let's do that, using a `createView()` factory function that subsumes those sub-views so they don't clutter the global namespace; note the `return vwApp`, which is the view-function it returns to us. (In [PART III](Basic-Mithril-App-Structure-3) we'll talk about using ES6 modules.)
 
 While we're at it let's also pass that app-model into the view function (to then pass as necessary to sub-views) so that the view operate on passed-in data rather than reach out and access a global variable. Thus we now have:
 
@@ -201,6 +201,8 @@ window.addEventListener("DOMContentLoaded", function(){
 })
 
 function createView() {
+
+    return vwApp // <-- the only "exported" function
 
     function vwApp(model) {
         return {
@@ -236,8 +238,6 @@ function createView() {
     function vwFooter() {
         return m(".footer", "(FOOTER)")
     }
-
-    return vwApp // <-- the only "exported" function
 }
 ```
 
@@ -254,8 +254,8 @@ function main() {
 }
 // ...
 var view = (function() {
-    function vwApp() {/*...*/}
     return vwApp
+    function vwApp() {/*...*/}
 })()
 ```
 
@@ -319,6 +319,8 @@ function createActions(model) {
 
 function createView() {
 
+    return vwApp
+
     function vwApp(model, actions) {
         return {
             view: function() {
@@ -349,8 +351,6 @@ function createView() {
     function vwFooter() {
         return m(".footer", "(FOOTER)")
     }
-
-    return vwApp
 }
 ```
 

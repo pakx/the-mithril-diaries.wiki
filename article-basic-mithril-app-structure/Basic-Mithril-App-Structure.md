@@ -38,31 +38,7 @@ For SPAs what I've come to prefer is *centralized* data and logic, which is what
 
 *(Unidirectional data-flow is a sine qua non)*
 
-What we'll end up with is an app structure that has 3 clearly-separated concerns -- model, view, actions -- that are then recombined in near-formulaic manner à la Elm:
-
-###### Code Listing: Elm app structure
-```elm
--- Main.elm
-module Main exposing (..)
-
-import Html
-
-import Effekts exposing (..)
-import Init exposing (init)
-import Types exposing (..)
-import Update exposing (..)
-import View exposing (view)
-
-
-main : Program Never Model Msg
-main =
-    Html.program
-        { init = init
-        , update = update
-        , view = view
-        , subscriptions = subscriptions
-        }
-```
+What we'll end up with is an app structure that has 3 clearly-separated concerns -- model, view, actions -- that are then recombined in near-formulaic manner [à la Elm](Coming-From-Elm#code-listing-elm-app-structure).
 
 To see these ideas in action we'll build a small app which has our 3 usual concerns: managing data, displaying a user interface, exposing defined behavior. Specifically our sample app will display a UI consisting of a header, a footer, a *"Hello World"* message, a button, and a count of the number of times the button is clicked. Clicking the button will also redisplay the message in caps.
 

@@ -10,9 +10,9 @@ Among my takeaways was experiencing firsthand the saying about ML-style type sys
 
 Much as it was "fun" to use Elm, I came to realize the fun was due learning/working at something new (and the satisfaction of then getting it to work) ... and that novelty of syntax or approach wasn't a good enough reason to choose a language.
 
-What *would* be a good reason to choose Elm is its powerful type system (with convenient type inference): I hugely appreciated the programming-in-the-large and fearless refactoring that enabled. Moreover, it worked for me personally to near fully think through/design things up-front.
+What *would* be a good reason to choose Elm is its powerful type system (with convenient type inference): I hugely appreciated the programming-in-the-large and fearless refactoring that enabled. Plus, it worked for me personally to near fully think through/design things up-front.
 
-I also liked "TEA" (The Elm Architecture) as of v0.18, for cleanly separating concerns, and for just as cleanly recombining them in usage. Related, Elm's conveniently managed app-level model, which is "automatically" provided to the view-function to render from, and to the `update` function to, well, update. (TEA has been adapted or copied in several libraries/frameworks since.) This makes for a standardized, near-formulaic app structure that takes care of basic wiring, letting us focus on app-specific behavior.
+I also liked "TEA" (The Elm Architecture) as of v0.17, for cleanly separating concerns, and for just as cleanly recombining them in usage. Related, Elm's conveniently managed app-level model, which is "automatically" provided to the view-function to render from, and to the `update` function to, well, update. (TEA has been adapted or copied in several libraries/frameworks since.) This makes for a standardized, near-formulaic app structure that takes care of basic wiring, letting us focus on app-specific behavior.
 
 ###### Code Listing: Elm app structure
 ```elm

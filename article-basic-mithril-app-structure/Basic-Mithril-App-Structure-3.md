@@ -5,25 +5,21 @@ This is PART III of the article on [Basic App Structure](Basic-Mithril-App-Struc
 ## PART III: odds-and-ends
 
 - [No components, like, *really*?](#no-components-like-really)
-- [*Everything* in `model`?](#everything-in-model)
 - [Testability](#testability)
 - [Immutability?](#immutability)
+- [*Everything* in `model`?](#everything-in-model)
 - [Initializing `model`](#initializing-model)
 - [External Resources](#external-resources)
 - [App-Structure Variations](#app-structure-variations)
 - [Using ES6 Modules](#using-es6-modules)
 - [Does this Scale?](#does-this-scale)
 - Extended Examples
-    - [Hacker News App](#hacker-news-app)
+    - [Hacker News Reader](#hacker-news-reader)
     - [Mithril Real World](#mithril-real-world)
 
 ## No components, like, *really*?
 
 Time to disambiguate, and let's use the Mithril definition of [component](https://mithril.js.org/#components) to concretize things: it's fine to use components as a view-mechanism, with local and transient state applicable only to themselves. What I don't care for is components used to drive application behavior, such as using lifecycle events to initiate authentication, fetch data, etc.
-
-## *Everything* in `model`?
-
-My current thinking is yes, everything -- both domain data (items, users, what have you), *and* state data (*is a panel expanded?* *which tab is selected?* perhaps even *is a tooltip visible?*). Each could be in a named sub-section of model: `model.users`, `model.viewstate`, etc. See also [What is a View Model](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html), and [Mapping view models](http://lhorie.github.io/mithril-blog/mapping-view-models.html)
 
 ## Testability
 
@@ -31,7 +27,11 @@ Note that the `model`-`actions` pair (or as in our case above the `actions` obje
 
 ## Immutability?
 
-Speaking of mutating the model, mutability hasn't bitten me yet but if immutability is your thing that, too, can be arranged: for example we could stash the `model` inside a "container" or `modelManager` with get/set methods, where `get`-ing the model from the container could give us a copy of the latest contained model. Internally the container could use streams and other fun magic. Anyway, it's that container that we'd pass to `actions`, or with which we'd interact.
+Speaking of mutating the model, mutability hasn't bitten me yet but if immutability is your thing it can be arranged: for example we could stash the `model` inside a "container" or `modelManager` with get/set methods, where `get`-ing the model from the container could give us a copy of the latest contained model. The container could use streams and other fun magic internally. Anyway, it's that container that we'd pass to `actions`, or with which we'd interact.
+
+## *Everything* in `model`?
+
+My current thinking is yes, everything -- both domain data (items, users, what have you), *and* state data (*is a panel expanded?* *which tab is selected?* perhaps even *is a tooltip visible?*). Each could be in a named sub-section of model: `model.users`, `model.viewstate`, etc. See also [What is a View Model](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html), and [Mapping view models](http://lhorie.github.io/mithril-blog/mapping-view-models.html)
 
 ## Initializing `model`
 
@@ -118,8 +118,8 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
             , authMgr = createAuthManager(modelMgr)
             , L10nMgr = createL10nManager(model) // or modelMgr
             , services = {modelMgr, authMgr, L10nMgr}
-            , actions = createActions(settings)
-            , view = createView(settings)
+            , actions = createActions(services)
+            , view = createView(services)
 
         // ... more
     }
@@ -161,7 +161,7 @@ Our 3 core concerns are model, actions, view, and entire applications can be bui
         // ... more
     }
     ```
-    Whether `viewMgr` needs access to `model` and `actions` depends on our specific scenario. Note that we pass them to `createView()` as `mdl` and `acts` so their names don't clash with names of params to `vwApp()`. Here clashing isn't the issue -- the outer-scope variables would be shadowded. It's to minimize the chance that we meant to but don't pass `model` to a sub-view, so the sub-view uses the "model" in the outer scope (i.e. the arg passed to `createView`), which would still work for referencing the same model, but would be working for the wrong reasons.
+    Whether `viewMgr` needs access to `model` and `actions` depends on our specific scenario. Note that we pass them to `createView()` as `mdl` and `acts` so their names don't clash with names of params to `vwApp()`. Here clashing isn't the issue -- the outer-scope variables would be shadowded -- it's to minimize the chance that we thence meant to but don't pass `model` to a sub-view, so the sub-view uses the "model" from the outer scope (i.e. the arg passed to `createView`), which would still work for referencing the same model, but would be working for the wrong reasons. That said, this little storm in a teacup comes into play only with the sort of closured view-functions we've been using, and would be obviated by a module-ing system.
 
 ## Using ES6 Modules
 
@@ -175,7 +175,7 @@ For a demo project of our basic app structure as ES6 modules, bundled using Roll
 
 ## Extended Examples
 
-### Hacker News App
+### Hacker News Reader
 
 This is a basic version of the [Hacker News App](https://hnpwa.com/), less the "progressive" part, that is route-aware/uses `m.route()`, uses initial settings, accesses external resources, and is structured just as we've explored here.
 

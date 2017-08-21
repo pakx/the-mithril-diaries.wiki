@@ -12,9 +12,9 @@ This is PART II of the article on [Basic App Structure](Basic-Mithril-App-Struct
 
 Let's look at handling routing with the  app structure we've built. Our strategy will be to represent changes in the route as changes in the model, then to continue as before by using that model to render a view.
 
-Specifically, we'll use `m.route()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) (we look at route-changes as "outside input") we'll call a method of the `actions` object, the `actions` object will update `model`, which will then be rendered by `view()`.
+Specifically, we'll use `m.route()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) we'll call a method of the `actions` object (we look at route-changes as "outside input"), the `actions` object will update `model`, which will then be rendered by `view()`.
 
-As an example let's create a small new app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from PART I. Here's `app.js`:
+As an example let's create a small app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from PART I. Here's `app.js`:
 
 ###### Code Listing: routing
 
@@ -121,7 +121,7 @@ Here's a  [Flems version of this code](http://tinyurl.com/yd3uozjk).
 
 What if our routes also had route- and maybe even query-params? As a contrived example let's say the `/fruits` and `/vegetables` routes have `:name` and `:color` respectively as optional route params, and `qty` in each case as a query param. Here's `app.js`:
 
-Note that we "generate" a `RouteResolver` rather than hand-craft one. If we have unique route names this is a "pattern" we can repeat for all apps.
+Note that this time we "generate" a `RouteResolver` rather than hand-craft one. If we have unique route names this is a "pattern" we can repeat for all apps.
 
 ###### Code Listing: routing + params
 

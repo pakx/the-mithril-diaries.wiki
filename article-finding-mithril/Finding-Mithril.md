@@ -4,18 +4,18 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 
 _(This section adapted from a PM to Johan.)_
 
-I never learned Angular -- from the little I looked at it, 1.x just seemed to have too many moving parts (plus things I hated irrationally, such as 2-way binding), never got past the *ick* factor, and didn't explore further since it wasn't required on a project.
+I never learned Angular -- from the little I looked at it, 1.x just seemed too baroque (plus used things I hated irrationally, such as 2-way binding), never got past the *ick* factor, and didn't explore further since it wasn't required on a project.
 
-I *loved* the idea behind React -- create/maintain a (single) model; the view is an idempotent representation of the model -- but on looking closer found that that simple idea suddenly had so many required add-ons and surrounding machinery (all manner of plugins, long toolchains, no good consensus) that I never used it either for a serious project.
+I *loved* the idea behind React -- create/maintain a (single) model; the view is an idempotent representation of the model -- but on closer inspection found that that simple idea suddenly had so many required add-ons and surrounding machinery (all manner of plugins, long toolchains, no good consensus) that I never used it either for a serious project.
 
-I've always wanted to have a client/SPA library in my toolset though, assumed I would come back to React one day, but continued to keep an eye out.
+However I've always wanted to have a client/SPA library in my toolset, assumed I would come back to React one day, but continued to keep an eye out.
 
-By pure chance I happened to see a Reddit (?) comment saying "Mercury, the React-killer" (or maybe it said "Elm, the React-killer" -- I don't remember). That's how I found [Elm](http://elm-lang.org). I've used Elm for personal projects, and love how its static stypechecking hugely empowers programming in the large and fearless refactoring.
+By pure chance I happened to see a Reddit (?) comment saying "Mercury, the React-killer" (or maybe it said "Elm, the React-killer" -- I don't remember). That's how I found my way to [Elm](http://elm-lang.org). I've used Elm for personal projects, and love how its typechecking hugely empowers programming in the large and fearless refactoring.
 
-What I find lacking in Elm (as of v0.18) is a great JavaScript-interop story: it's either ports, or native modules, and IMO between the two is a big gap that needs to be addressed. So much so I still can't unreservedly recommend Elm for a commercial project: a stakeholder may ask "Hey, can we use this cool JavaScript widget ...", and while it may be trivial to do from another JavaScript library, or with better JavaScript/DOM interop, I fear it may be inordinately involved to have it play nice with Elm.
+What I find lacking in Elm (as of v0.18) is a great JavaScript-interop story: it's either ports, or native modules, and IMO between the two is a big gap that needs to be addressed. So much so I still can't unreservedly recommend Elm for a commercial project: a stakeholder may ask "Hey, can we use this cool JavaScript widget ...", and while that may be trivial to do from another JavaScript library or with better JavaScript/DOM interop, I fear it may be inordinately involved to have it play nice with Elm.
 
 So while Elm continues to evolve -- I'm very curious re the upcoming 0.19 release -- I wanted to have a "backup" library I could use: small, sufficiently complete, with tight JavaScript/DOM interop. That's how I came to [Mithril](https://mithril.js.org/) (though right now I don't remember how exactly I found it).
 
-While reading the [Mithril Gitter](https://gitter.im/mithriljs/mithril.js) I found [Meiosis](https://github.com/foxdonut/meiosis/wiki), and love it in concert w/ Mithril. In fact I've developed for my own use an app pattern that makes for a single-point-of-update, similar to Elm's update function. I should write an article :grinning:
+While reading the [Mithril Gitter](https://gitter.im/mithriljs/mithril.js) I found [Meiosis](https://github.com/foxdonut/meiosis/wiki), and am looking forward to using it in concert w/ Mithril. In fact I've developed for my own use an app pattern that makes for a single-point-of-update, similar to Elm's update function. I should write an article :grinning:
 
 I'm looking into standard usage patterns for: cancel-able edits (probably using Meiosis), using 3rd party components w/ Mithril (looks promising), routing (already seems to have good solutions), and server-side rendering (I see 1 community solution; unsure how comprehensive it is).

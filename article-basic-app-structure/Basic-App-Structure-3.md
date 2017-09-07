@@ -1,6 +1,6 @@
-# Basic App Structure
+# Basic Elm-Like App Structure (BELAS)
 
-This is PART III of the article on [Basic App Structure](Basic-Mithril-App-Structure).
+This is PART III of the article on [Basic Elm-Like App Structure (BELAS)](Basic-App-Structure).
 
 ## PART III: odds-and-ends
 
@@ -19,19 +19,25 @@ This is PART III of the article on [Basic App Structure](Basic-Mithril-App-Struc
 
 ## No components, like, *really*?
 
-Time to disambiguate, and let's use the Mithril definition of [component](https://mithril.js.org/#components) to concretize things: it's fine to use components as a view-mechanism, with local and transient state applicable only to themselves. What I don't care for is components used to drive application behavior, such as using lifecycle events to initiate authentication, fetch data, etc.
+Time to disambiguate, and let's use the Mithril definition of [component](https://mithril.js.org/#components) to concretize things: it's fine to use components as a view-mechanism, even using local and transient state applicable only to themselves. What I don't care for is components used to drive application behavior, such as using lifecycle events to initiate authentication, to fetch data, etc.
 
 ## Testability
 
-Note that the `model`-`actions` pair (or as in our case above the `actions` object that closures over `model`) makes for fabulously easy testing: we create an initial model, create an actions object ... then call various methods of the `actions` object and check that the model is mutated as we expect. No view involved, and we don't rely on view-component lifecycle events to "drive" the app.
+Note that the `model`-`actions` pair (or in our case the `actions` object that closures over `model`) makes for fabulously easy testing: we create an initial model, create an actions object ... then call various methods of the `actions` object and check that the model is mutated as we expect. No view involved, and no reliance on view-component lifecycle events to "drive" the app.
 
 ## Immutability?
 
-Speaking of mutating the model, mutability hasn't bitten me yet but if immutability is your thing it can be arranged: for example we could stash the `model` inside a "container" or `modelManager` with get/set methods, where `get`-ing the model from the container could give us a copy of the latest contained model. The container could use streams and other fun magic internally. Anyway, it's that container that we'd pass to `actions`, or with which we'd interact.
+Speaking of mutating the model, mutability hasn't bitten me yet but if immutability is your thing it can be arranged: for example we could stash the `model` inside a "container" or `modelManager` with get/set methods, where `get`-ing the model from the container could give us a copy of the latest contained model. The container could use streams and other fun magic internally. It's that container that we'd pass to `actions`, or with which we'd interact.
+
+Another approach could be to use javascript [proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) when they're widely enough available.
 
 ## *Everything* in `model`?
 
-My current thinking is yes, everything -- both domain data (items, users, what have you), *and* state data (*is a panel expanded?* *which tab is selected?* perhaps even *is a tooltip visible?*). Each could be in a named sub-section of model: `model.users`, `model.viewstate`, etc. See also [What is a View Model](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html), and [Mapping view models](http://lhorie.github.io/mithril-blog/mapping-view-models.html)
+My current thinking is yes, everything -- both domain data (items, users, what have you), *and* state data (*is a panel expanded?* *which tab is selected?* perhaps even *is a tooltip visible?*). Each could be in a named sub-section of model: `model.users`, `model.viewstate`, etc.
+
+In some cases -- for local and transient data such as the border-style of a momentarily-depressed button -- an alternative to `model.viewstate` could be Mithril's [`vnode.state`](https://mithril.js.org/vnodes.html#structure).
+
+See also [What is a View Model](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html), and [Mapping view models](http://lhorie.github.io/mithril-blog/mapping-view-models.html).
 
 ## Initializing `model`
 
@@ -77,7 +83,7 @@ function main(){
 
 function createDataApi(settings) {
     return {
-        fetchUser : fetchUser
+        fetchUser
         // ... more exported methods
     }
 
@@ -90,7 +96,7 @@ function createDataApi(settings) {
 
 function createActions(model, dataApi) {
     return {
-        onShowUserDetail : onShowUserDetail
+        onShowUserDetail
         // ... more exported methods
     }
 
@@ -107,7 +113,7 @@ function createActions(model, dataApi) {
 
 Our 3 core concerns are model, actions, view, and entire applications can be built around just that. Often though we'll want to abstract/encapsulate functionality -- such as `dataApi` above, which would otherwise live in actions -- and this brings us to variations on our app structure. Mostly this just shifts around code, or otherwise rearranges responsibilities.
 
-- `services` : we already looked at interacting with remote data via a `dataApi` object. We may have similar objects, or services, for authentication, local storage, what have you. When we have several of these we may want to collect them up in a `services` object, like so:
+- `services` : we already looked at interacting with remote data via a `dataApi` object. We may have similar objects, or "services", for authentication, local storage, what have you. When we have several of these we may want to collect them up in a `services` object, like so:
     ```javascript
     function main() {
         var settings = getSettings()
@@ -183,7 +189,7 @@ See [mithril-hn-basic](https://github.com/pakx/mithril-hn-basic).
 
 The following image shows its code outline.
 
-![Mithril-HN-Basic code outline](/pakx/the-mithril-diaries/wiki/article-basic-mithril-app-structure/images/mithril-hn-basic-outline.PNG "Mithril-HN-Basic code outline")
+![Mithril-HN-Basic code outline](/pakx/the-mithril-diaries/wiki/article-basic-app-structure/images/mithril-hn-basic-outline.PNG "Mithril-HN-Basic code outline")
 
 ### Mithril Real World
 (TBD)

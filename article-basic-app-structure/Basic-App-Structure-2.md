@@ -1,6 +1,6 @@
-# Basic App Structure
+# Basic Elm-Like App Structure (BELAS)
 
-This is PART II of the article on [Basic App Structure](Basic-Mithril-App-Structure).
+This is PART II of the article on [Basic Elm-Like App Structure (BELAS)](Basic-App-Structure).
 
 ## PART II: routing
 
@@ -16,7 +16,7 @@ Specifically, we'll use `m.route()` and a [RouteResolver](https://mithril.js.org
 
 As an example let's create a small app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from PART I. Here's `app.js`:
 
-###### Code Listing: routing
+###### code listing: routing
 
 ```javascript
 // app.js
@@ -121,9 +121,9 @@ Here's a  [Flems version of this code](http://tinyurl.com/yd3uozjk).
 
 What if our routes also had route- and maybe even query-params? As a contrived example let's say the `/fruits` and `/vegetables` routes have `:name` and `:color` respectively as optional route params, and `qty` in each case as a query param. Here's `app.js`:
 
-Note that this time we "generate" a `RouteResolver` rather than hand-craft one. If we have unique route names this is a "pattern" we can repeat for all apps.
+Note that while we hand-crafted a `RouteResolver` above, this time we "generate" one. If we have unique route names this is a "pattern" we can use with all routed apps.
 
-###### Code Listing: routing + params
+###### code listing: routing + params
 
 ```javascript
 // app.js
@@ -165,7 +165,7 @@ function createModel(settings) {
 
 function createActions(model) {
     return {
-        onNavigateTo: onNavigateTo
+        onNavigateTo
     }
 
     function onNavigateTo(routeName, params) {
@@ -244,8 +244,8 @@ Here's a  [Flems version of this code](http://tinyurl.com/ybphlaud).
 
 Points to keep in mind:
 
-- sync-ing route-to-model starts with routeResolver-`onmatch()` calling `actions.onNavigateTo(...)` with arguments. What we pass as arguments depends on our routes and needs -- in our examples above it suffices to pass a "path.name" since for us they're unique. We could have passed in "path.route" as well. The rule of thumb is to pass in something, even an artificial, generated value, that lets `onNavigateTo()` uniquely identify the route, and thereby figure out expected params and set model state.
+- sync-ing route-to-model starts with routeResolver-`onmatch()` calling `actions.onNavigateTo(...)` with arguments. What we pass as arguments depends on our routes and needs -- in our examples above it suffices to pass a "path name" since for us they're unique. We could have passed in "path.route" as well. The rule of thumb is to pass in something, even an artificial, generated value, that lets `onNavigateTo()` uniquely identify the route, and thereby figure out expected params and set model state.
 <br/><br/>BTW, while it's possible for `actions.onNavigateTo()` to get route information by calling `m.route.get()` directly, we pass in that information so as to keep our Mithril-aware code, here `createRouteResolver`, cohesive and decoupled from our Mithril-agnostic code, here `actions.onNavigateTo()`.
 
 ----------
-Continue to [PART III](Basic-Mithril-App-Structure-3)
+Continue to [PART III](Basic-App-Structure-3)

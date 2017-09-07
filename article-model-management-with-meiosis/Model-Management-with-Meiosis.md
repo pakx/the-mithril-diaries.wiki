@@ -6,27 +6,29 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
-- [Basic App Structure](#basic-mithril-app-structure)
+- [Basic Elm-Like App Structure (BELAS)](#basic-elm-like-app-structure-belas)
 - [Adding Meiosis](#adding-meiosis)
+    - [code listing: basic setup](#code-listing-basic-setup)
 - [Using `actions`](#using-actions)
 - [Sample App](#sample-app)
+    - [code listing: HTML template](#code-listing-html-template)
+    - [code listing: Meiosis for model-management](#code-listing-meiosis-for-model-management)
 - Odds-and-Ends
     - [Access `model` before `update(...)`](#access-model-before-update)
-- [TLDR / Conclusion](#tldr--conclusion)
 
 ## Introduction
 
-In prior articles in this series we've derived a [Basic App Structure](Basic-Mithril-App-Structure), and have looked at motivations for Meiosis (TODO: add link, foxdonut's "Meiosis" pattern). While Meiosis' own [documentation](https://github.com/foxdonut/meiosis/wiki) explores using it in various scenarios, in this article we'll look at using it with our basic app structure.
+In this article we'll look into using Meiosis (TODO: link to foxdonut's Meiosis pattern) for model-management. We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already. 
 
-## Basic App Structure
+## Basic Elm-Like App Structure (BELAS)
 
-As a reminder our basic app structure, detailed [here](Basic-Mithril-App-Structure), boils down to this:
+As a reminder our basic app structure, detailed [here](Basic-App-Structure), is essentially this:
 
 ```javascript
 // Create separate model, actions, view
-var model = createModel()               // model-object
-    , actions = createActions(model)    // actions-object
-    , view = function(){...}            // view-function
+var model = createModel()
+    , actions = createActions(model)
+    , view = createView()
 
 // Wire them together
 m.mount(document.body, view(model, actions))
@@ -36,17 +38,17 @@ m.mount(document.body, view(model, actions))
 
 Adding Meiosis for model-management is straightforward, at least in the sense of adding the actual boilerplate lines of code. For how Meiosis works please see this prior article: (TODO: add link, foxdonut's "Meiosis" pattern), and this section in the Meiosis docs: [Quick Introduction to Streams](https://github.com/foxdonut/meiosis/wiki/Quick-Intro-to-Streams).
 
-###### Code Listing: basic setup
+###### code listing: basic setup
 
 ```javascript
 // Create separate model, actions, view + Meiosis boilerplate
-var model = createModel()               // model-object
+var model = createModel()
     , update = m.stream()               // stream of updates
     , models = m.stream.scan(           // stream of models
         function(mdl, mdlUpdate) {return mdlUpdate(mdl)}, model, update
     )
-    , actions = createActions(update)   // actions-object
-    , view = function(){...}            // view-function
+    , actions = createActions(update)
+    , view = createView()
 
 // Wire them together
 models.map(function(model) {m.render(document.body, view(model, actions))})
@@ -61,10 +63,10 @@ While without Meiosis `actions` closures over `model`, with Meiosis it closures 
 
 function createActions(update) {
     return {
-        inIncrease : inIncrease
+        onButtonClick
         // more exported methods ...
     }
-    function inIncrease() {
+    function onButtonClick() {
         update(function(model) {
             model.clickCount += 1
             return model
@@ -76,11 +78,11 @@ function createActions(update) {
 
 ## Sample App
 
-Using Meiosis let's rebuild our sample app from Basic App Structure [putting it all together](Basic-Mithril-App-Structure#code-listing-putting-it-all-together): specifically, a sample app that displays a header, a footer, a _"Hello World"_ message, a button, and a count of the number of times the button is clicked. Clicking the button will also redisplay the message in caps.
+Using Meiosis let's rebuild our sample app from [here](Basic-App-Structure#code-listing-putting-it-all-together): specifically, a sample app that displays a UI consisting of a header, a footer, a *"Hello World"* message, a button, and a count of the number of times the button is clicked. Clicking the button increments the counter, and displays the message in caps.
 
-Here's the HTML. Note the `http://.../stream.js` script reference.
+Here's the HTML. Note the script reference to `http://.../stream.js`.
 
-###### Code Listing: HTML template
+###### code listing: HTML template
 ```html
 <!--index.html-->
 <!DOCTYPE html>
@@ -100,7 +102,7 @@ Here's the HTML. Note the `http://.../stream.js` script reference.
 
 And here's `app.js`:
 
-###### Code Listing: Meiosis for model-management
+###### code listing: Meiosis for model-management
 
 ```javascript
 // app.js
@@ -141,6 +143,8 @@ function createActions(update) {
 }
 
 function createView() {
+    
+    return vwApp
 
     function vwApp(model, actions) {
         return m(".app"
@@ -168,15 +172,13 @@ function createView() {
     function vwFooter() {
         return m(".footer", "(FOOTER)")
     }
-    
-    return vwApp
 }
 ```
 
-Notice that our basic app structure is still the same, we still have unidirectional data flow, and we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
+Notice that our app structure is still the same, we still have unidirectional data flow, and we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
 
-For a Flems version of this example, see [here](https://goo.gl/XHVgCG)
-<br/>See here for the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-management-with-meiosis)
+Here's a [Flems version of this code](https://goo.gl/XHVgCG)
+<br/>Here's the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-management-with-meiosis)
 
 ## Odds-and-Ends
 
@@ -184,9 +186,9 @@ For a Flems version of this example, see [here](https://goo.gl/XHVgCG)
 
 Sometimes in an `actions` method we may want to access/read values from the `model`, perform some async operations, and only then actually `update()` the model. In such cases -- since with our setup above we can access `model` only via `update(...)` -- it may seem a waste to call `update` simply to retrieve-read-return the model, only to call `update()` again a few moments later to do the actual updates we want.
 
-We could address this in different ways: a) modify `createActions()` to accept and closure over model as we did earlier, b) have `view` pass `model` as a first-argument to the `actions` method that needs it, c) in the `actions` method, simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it.
+We could address this, for example, by having `view` pass `model` as a first-argument to the `actions` method that needs it.
 
-From brief [discussion](https://gitter.im/foxdonut/meiosis?at=593c11c37503e2b7062d18bf) with foxdonut, Meiosis' creator, I'm persuaded to adopt the "c" option from above -- simply call `update` twice, once to retrieve/read the model, once to retrieve/modify it, and let Mithril do its job of not re-rendering if not needed. Here's a sample snippet:
+From [brief discussion](https://gitter.im/foxdonut/meiosis?at=593c11c37503e2b7062d18bf) with foxdonut, Meiosis' creator, I'm persuaded simply to call `update` twice, once to retrieve/read the model, once to retrieve/modify it, and let Mithril do its job of not re-rendering if not needed. Here's a sample snippet:
 
 ```javascript
 // ...
@@ -211,32 +213,28 @@ function createActions(update, dataApi) {
 }
 ```
 
-Of course, we don't need to nest `update`s physically and are free to rearrange that code -- perhaps with promises, or with an ordinary `setTimeOut(..., 0)` like so:
+Of course, we don't need to nest `update`-s physically and are free to rearrange that code -- perhaps with promises, or with an ordinary `setTimeout(..., 0)` like so:
 
 ```javascript
 // ...
 
-    function someOperation() {
+    function doSomething() {
         update(function(model) {
             var val = model.someVal
-            setTimeOut(function() {     // async, at end of job-queue
+            setTimeout(function() {     // async, at end of job-queue
                 fetchSomeVal(val)
             }, 0)
             return model
         })
 
         function fetchSomeVal(val) {
-            dataApi.fetchSomeVal(val)   // async
-                .then(function(data) {
-                    update(function(model) {
-                        model.someVal = data
-                        return model
-                    })
+            dataApi.fetchSomeVal(val)
+            .then(function(data) {      // async
+                update(function(model) {
+                    model.someVal = data
+                    return model
                 })
+            })
         }
     }
 ```
-
-## TLDR / Conclusion
-
-Using Meiosis with our basic app structure is easy. See the code listing [here](#adding-meiosis)

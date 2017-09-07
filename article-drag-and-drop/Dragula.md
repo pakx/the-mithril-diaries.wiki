@@ -4,7 +4,7 @@
 
 This is part of a [series of articles](Home) describing aspects of how I've come to use [Mithril](https://mithril.js.org/). This is not a basic Mithril tutorial -- for that please see this excellent [introduction](https://mithril.js.org/index.html#introduction).
 
-This specific article explores using [Dragula](https://github.com/bevacqua/dragula/) as a drag-and-drop library for Mithril [Drag-and-Drop](Drag-and-Drop). We'll be building on our [Basic App Structure](Basic-Mithril-App-Structure), so please read that article if you haven't already.
+This specific article explores using [Dragula](https://github.com/bevacqua/dragula/) as a drag-and-drop library for Mithril [Drag-and-Drop](Drag-and-Drop). We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already.
 
 ## Table of Contents
 
@@ -145,7 +145,7 @@ Here we look at a more real-world-ish scenario: configuring a toolbar with butto
 
 OK, actually, a few notes:
 
-- the app structure follows our general pattern, except some of the ui-behavior-handling code is verbose enough to offload to a separate object -- a "view manager" -- mostly to keep view functions uncluttered. (See [App-Structure Variations](Basic-Mithril-App-Structure-3#app-structure-variations))
+- the app structure follows our general pattern, except some of the ui-behavior-handling code is verbose enough to offload to a separate object -- a "view manager" -- mostly to keep view functions uncluttered. (See [App-Structure Variations](Basic-App-Structure-3#app-structure-variations))
 
     That `createViewManager()` takes the same arguments as `createView()` is a strong indicator that ceteris paribus its code could be merged into `createView()`. It could also be merged with `actions`, except it has view-concern code dealing with `document.body`, etc.
 

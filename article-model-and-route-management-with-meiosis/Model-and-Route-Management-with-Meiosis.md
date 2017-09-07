@@ -7,19 +7,19 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Adding Meiosis](#adding-meiosis)
+    - [code listing: basic setup](#code-listing-basic-setup)
 - [Mithril Router Example Recreated](#mithril-router-example-recreated)
 - Odds-and-Ends
     - [Touchpoints](#touchpoints)
     - [path-to-regexp.js](#path-to-regexpjs)
-- [TLDR / Conclusion](#tldr--conclusion)
 
 ## Introduction
 
-In prior articles in this series we looked at combining our [Basic App Structure](Basic-Mithril-App-Structure) with [Meiosis for model management](Model-Management-with-Meiosis). Please read those articles if you haven't already. In this article we'll look at using Meiosis for route-management as well.
+In this article we'll look into using Meiosis (TODO: link to foxdonut's Meiosis pattern) for model- and route-management. We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already.
 
-Meiosis route-management has just 2 fundamental aspects: when the browser-navigated-to route changes, we modify the model to reflect that; when the the model changes to indicate a route to navigate to, we modify the browser-displayed route to reflect _that_. We already get the first aspect "for free" with the way we handle [routing in our basic app structure](Basic-Mithril-App-Structure#routing); the second aspect is handled by an additional piece of Meiosis boilerplate (namely `routeSync`, explained later).
+Meiosis route-management has just 2 fundamental aspects: when the browser-navigated-to route changes, we modify the model to reflect that; when the the model changes to indicate a route to navigate to, we modify the browser-displayed route to reflect *that*. We already get the first aspect "for free" for [how we handle routing](Basic-App-Structure#routing); the second aspect is handled by an additional piece of Meiosis boilerplate (namely `routeSync`, explained later).
 
-As we've seen earlier adding Meiosis for model-management in our basic app structure is nearly noninvasive: ~ 3 lines of boilerplate, and change `actions` methods to use `update`.
+As we've seen earlier adding Meiosis for model-management in our basic app structure is nearly noninvasive: ~ 3 lines of boilerplate, and edit `actions` to use `update`.
 
 Adding Meiosis for route-management is only a little more involved -- some more boilerplate and, more important, some details to wire together, mostly to do with `routeSync()`.
 
@@ -29,7 +29,7 @@ Let's use our app structure and recreate an example from Meiosis' documentation:
 
 With our app-structure, here's the basic setup.
 
-###### Code Listing: basic setup
+###### code listing: basic setup
 
 ```javascript
 var settings = {
@@ -65,9 +65,9 @@ models.map(function(model) {m.render(document.body, view(model, actions))})
 // ...
 ```
 
-Lines `var model = ...` through `, routeResolver = ...` (except for `, update = ...`) we already know from [routing in our basic app structure](Basic-Mithril-App-Structure#routing).
+Lines `var model = ...` through `, routeResolver = ...` (except for `, update = ...`) we already know from [how we handle routing](Basic-App-Structure#routing).
 
-Lines `, update = ...` `, models = ...`, and that last `models.map()` we know from [Meiosis for model management](Model-Management-with-Meiosis).
+Lines `, update = ...` `, models = ...`, and that last `models.map()` we know from [Model Management with Meiosis](Model-Management-with-Meiosis).
 
 `m.route.prefix(...)` is standard Mithril.
 
@@ -87,7 +87,7 @@ models.map(routeSync)
 // ...
 ```
 
-Of these `stub` and `m.route()` are easier to understand -- to use `m.route()` we need to give it a DOM node onto which to draw the UI. As explained in the Meiosis article referenced above, we pass to `m.route()` a dummy, un-mounted DOM node, and a routeResolver that doesn't render anything (see routeResolver-`render: noRender` in the example in the next section) just so it can do its thing. What interests us is that on route changes it will invoke routeResolver-`onmatch()`.
+Of these `stub` and `m.route()` are easier to understand -- to use `m.route()` we need to give it a DOM node onto which to draw the UI. As explained in the Meiosis article referenced above, we pass to `m.route()` a dummy, un-mounted DOM node, and a routeResolver that doesn't render anything (see routeResolver-`render: noRender` in the example in the next section) just so it can go through its motions. What interests us is that on route changes it will invoke routeResolver-`onmatch()`.
 
 The 2 lines that remain, `, routeSync = ...` and `models.map(routeSync)` are conceptually easy to understand -- `routeSync` is a function that accepts `model` as an argument and modifies the browser URL to reflect that model; `models.map(...)` applies `routeSync` every time `model` changes. The associated implementation isn't involved, either. Here's `createRouteSync()`:
 
@@ -123,11 +123,7 @@ Notice that the returned function a) gets from `model` the "page" to navigate to
 
 ## Mithril Router Example Recreated
 
-Here's our version of [Mithril Router](https://github.com/foxdonut/meiosis/wiki/Mithril-Router).
-
-For a Flems version, see [here](https://goo.gl/fZTekk)
-
-for the src, see [here](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-and-route-management-with-meiosis)
+What follows is our version of [Mithril Router](https://github.com/foxdonut/meiosis/wiki/Mithril-Router)
 
 Here's `index.html`:
 
@@ -326,6 +322,9 @@ function createRouteSync(settings) {
 }
 ```
 
+Here's a [Flems version of this code](https://goo.gl/fZTekk)
+<br/>Here's the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-and-route-management-with-meiosis)
+
 ## Odds-and-Ends
 
 ### Touchpoints
@@ -343,7 +342,3 @@ path-to-regexp.js is usually installed via npm, then require-d as a CommonJS mod
 ### So Why Use `m.route`?
 
 Good point -- it's using Mithril's `m.route()` that has us fiddle with `stub` and `noRender`, plus use an additional library such as `path-to-regexp` to build routes. As Meiosis documentation discusses in [Universal Router](https://github.com/foxdonut/meiosis/wiki/Universal-Router), we could obviate both by using a different routing library. That said ... my preference is to continue to use `m.route()`: one of the reasons I originally found Mithril attractive was due it being small and "complete" -- auto-redraw, routing, XHR -- and I'm loathe to add more libraries due minor annoyances.
-
-## TLDR / Conclusion
-
-Meiosis route-management has a few more details than Meiosis model-management, but it's still straightforward. For the basic setup see [here](#code-listing-basic-setup).

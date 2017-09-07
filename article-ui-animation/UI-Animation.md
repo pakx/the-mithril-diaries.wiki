@@ -14,11 +14,12 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Does this Scale?](#does-this-scale)
 - Animation Libraries
     - [Anime.js](#animejs)
-    - GSAP(#gsap)
+    - [Popmotion](#popmotion)
+    - [GSAP](#gsap)
 
 ## Introduction
 
-In this article we'll look into effecting animations in Mithril. Specifically we'll develop a repeatable technique for animation, and look at animating individual UI elements as well as animating between route changes. We'll be building on our [basic app structure](Basic-Mithril-App-Structure), so please read that article if you haven't already.
+In this article we'll look into effecting animations in Mithril. Specifically we'll develop a repeatable technique for animation, and look at animating individual UI elements as well as animating between route changes. We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already.
 
 
 Articles I've come across on animation in Mithril are:
@@ -31,7 +32,7 @@ While these approaches are workable, in this article we'll explore a different s
 
 ## Animation Strategy
 
-Recall that in our basic app structure we have a `model` of our entire app, and we render the model -- as text and widgets and what have you -- via a view-function. 
+Recall that in our app structure we have a `model` of our entire app, and we render the model -- as text and widgets and what have you -- via a view-function. 
 
 Now consider that "animating" a widget simply means that one or more properties of that widget changes successively.
 
@@ -59,7 +60,7 @@ Vanimating an individual UI element follows directly from our strategy above: fo
 
 ## Vanimating Between Route Changes
 
-Vanimating between route changes is something we get "for free" for [how we handle routing](Basic-Mithril-App-Structure-2): namely, since we represent route changes as model changes and then render the model, vanimating between routes is exactly like vanimating individual elements. On a route change we exit-vanimate the current view, update `model` with the new route, enter-vanimate the new view. Look for the whimsical "*use case: switch route*" demo in libraries listed in the [Animation Libraries](#animation-libraries) section.
+Vanimating between route changes is something we get "for free" for [how we handle routing](Basic-App-Structure-2): namely, since we represent route changes as model changes and then render the model, vanimating between routes is exactly like vanimating individual elements. On a route change we exit-vanimate the current view, update `model` with the new route, enter-vanimate the new view. Look for the whimsical "*use case: switch route*" demo in libraries listed in the [Animation Libraries](#animation-libraries) section.
 
 ## Is This Necessary?
 
@@ -83,6 +84,10 @@ In this section we'll consider specific animation libraries:
 ### Anime.js
 
 Anime.js is a ~ 11k library with a wealth of features. For examples of using it with Mithril, see [Anime.js](AnimeJS)
+
+### Popmotion
+10k library
+https://github.com/popmotion/popmotion
 
 ### GSAP
 

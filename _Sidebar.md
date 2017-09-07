@@ -4,7 +4,7 @@ Contents
 - [Finding Mithril](Finding-Mithril)
 - [Coming from Elm](Coming-From-Elm)
 - _Why Mithril (TBD)_
-- [Basic App Structure](Basic-Mithril-App-Structure)
+- [Basic Elm-Like App Structure (BELAS)](Basic-App-Structure)
 - _foxdonut's "Meiosis" (TBD)_
 - [Model-Management with Meiosis](Model-Management-with-Meiosis)
 - [Model- and Route-Management with Meiosis](Model-and-Route-Management-with-Meiosis)

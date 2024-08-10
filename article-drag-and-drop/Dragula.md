@@ -80,7 +80,7 @@ To set things up we'll need to include Dragula's javascript code + its CSS, both
 We'll set up a model with 2 lists -- one of numbers, one of alphabets:
 
 ```javascript
-	var model = {
+    var model = {
             listNum: [1,2,3,4,5]
             , listAlpha: ["A","B","C","D"]
         }

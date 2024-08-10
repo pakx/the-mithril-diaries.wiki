@@ -8,17 +8,17 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Introduction](#introduction)
 - [Basic Elm-Like App Structure (BELAS)](#basic-elm-like-app-structure-belas)
 - [Adding Meiosis](#adding-meiosis)
-    - [code listing: basic setup](#code-listing-basic-setup)
-- [Using `actions`](#using-actions)
-- [Sample App](#sample-app)
-    - [code listing: HTML template](#code-listing-html-template)
-    - [code listing: Meiosis for model-management](#code-listing-meiosis-for-model-management)
+  - [code listing: basic setup](#code-listing-basic-setup)
+- [Adding `actions`](#using-actions)
+- [Sample app](#sample-app)
+  - [code listing: html template](#code-listing-html-template)
+  - [code listing: Meiosis for model-management](#code-listing-meiosis-for-model-management)
 - Odds-and-Ends
-    - [Access `model` before `update(...)`](#access-model-before-update)
+  - [access `model` before `update(...)`](#access-model-before-update)
 
 ## Introduction
 
-In this article we'll look into using Meiosis (TODO: link to foxdonut's Meiosis pattern) for model-management. We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already. 
+In this article we'll look into using Meiosis (TODO: link to foxdonut's Meiosis pattern) for model-management. We'll be building on our [BELAS](belas) app structure, so please read that article if you haven't already. 
 
 ## Basic Elm-Like App Structure (BELAS)
 
@@ -38,7 +38,7 @@ m.mount(document.body, view(model, actions))
 
 Adding Meiosis for model-management is straightforward, at least in the sense of adding the actual boilerplate lines of code. For how Meiosis works please see this prior article: (TODO: add link, foxdonut's "Meiosis" pattern), and this section in the Meiosis docs: [Quick Introduction to Streams](https://github.com/foxdonut/meiosis/wiki/Quick-Intro-to-Streams).
 
-###### code listing: basic setup
+### code listing: basic setup
 
 ```javascript
 // Create separate model, actions, view + Meiosis boilerplate
@@ -82,7 +82,8 @@ Using Meiosis let's rebuild our sample app from [here](Basic-App-Structure#code-
 
 Here's the HTML. Note the script reference to `http://.../stream.js`.
 
-###### code listing: HTML template
+### code listing: HTML template
+
 ```html
 <!--index.html-->
 <!DOCTYPE html>
@@ -102,7 +103,7 @@ Here's the HTML. Note the script reference to `http://.../stream.js`.
 
 And here's `app.js`:
 
-###### code listing: Meiosis for model-management
+### code listing: Meiosis for model-management
 
 ```javascript
 // app.js
@@ -177,7 +178,7 @@ function createView() {
 
 Notice that our app structure is still the same, we still have unidirectional data flow, and we gain fine-grain control over UI-rendering (because a VDOM build/diff happens only when we call `update`, and any redrawing happens via Meiosis-invoked `m.render()`)
 
-Here's a [Flems version of this code](https://goo.gl/XHVgCG)
+Here's a [Flems of this code](https://goo.gl/XHVgCG)
 <br/>Here's the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-management-with-meiosis)
 
 ## Odds-and-Ends
@@ -238,3 +239,6 @@ Of course, we don't need to nest `update`-s physically and are free to rearrange
         }
     }
 ```
+
+----------
+Continue to [Model- and Route-Management with Meiosis](Model-and-Route-Management-with-Meiosis)

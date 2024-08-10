@@ -7,22 +7,22 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Animation Strategy](#animation-strategy)
-    - "[Vanimation](#vanimation)"
-- [Vanimating Individual Elements](#animating-individual-elements)
-- [Vanimating Between Route Changes](#animating-between-route-changes)
+  - "[Vanimation](#vanimation)"
+- [Vanimating Individual Elements](#vanimating-individual-elements)
+- [Vanimating Between Route Changes](#vanimating-between-route-changes)
 - [Is This Necessary?](#is-this-necessary)
 - [Does this Scale?](#does-this-scale)
 - Animation Libraries
-    - [Anime.js](#animejs)
-    - [Popmotion](#popmotion)
-    - [GSAP](#gsap)
+  - [Anime.js](#animejs)
+  - [Popmotion](#popmotion)
+  - [GSAP](#gsap)
 
 ## Introduction
 
 In this article we'll look into effecting animations in Mithril. Specifically we'll develop a repeatable technique for animation, and look at animating individual UI elements as well as animating between route changes. We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already.
 
-
 Articles I've come across on animation in Mithril are:
+
 - on the Mithril site: [Animation](https://mithril.js.org/animation.html)
 - in Leo Horie's Mithril blog: [Velocity.js animations in Mithril](http://lhorie.github.io/mithril-blog/velocity-animations-in-mithril.html)
 
@@ -80,14 +80,14 @@ Also, in the first of the prior-art articles linked to in the Introduction above
 
 In this section we'll consider specific animation libraries:
 
-
 ### Anime.js
 
 Anime.js is a ~ 11k library with a wealth of features. For examples of using it with Mithril, see [Anime.js](AnimeJS)
 
 ### Popmotion
+
 10k library
-https://github.com/popmotion/popmotion
+<https://github.com/popmotion/popmotion>
 
 ### GSAP
 

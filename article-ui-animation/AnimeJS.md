@@ -10,7 +10,7 @@ This specific article explores using [Anime.js](http://animejs.com/) as a "[vani
 
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
-- [Vanimation Strategy](#animation-strategy)
+- [Vanimation Strategy](#vanimation-strategy)
 - [Gallery 1: `translateX`](#gallery-1-translatex)
 - [Gallery 2: several more properties](#gallery-2-several-more-properties)
 - [Gallery Main](#gallery-main)
@@ -111,4 +111,3 @@ Here's a [gist](https://gist.github.com/pakx/e6ee91e1789edaa5250231a8e6953934) t
 
 - In the demos above we reset an animation by replacing its target POJO with a new POJO that's been set to initial values. While this has the effect of resetting the UI, depending on args passed-in to the earlier `anime(...)` call it could still be animating the original POJO *and* calling `m.redraw()`. What we need is a way to cancel or stop ongoing animations. Anime.js probably offers a function to do that; will update as I learn more. See GH issue [Stop an animation #188](https://github.com/juliangarnier/anime/issues/188).
 <br/><br/>UPDATE: the recommendation is to use [anime.remove(target)](https://github.com/juliangarnier/anime/#animeremovetarget). Here's a [Flems of Gallery-1](http://tinyurl.com/ydfv7f6o), implementing "Stop".
-

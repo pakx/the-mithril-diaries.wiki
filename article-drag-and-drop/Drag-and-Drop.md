@@ -8,14 +8,15 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Introduction](#introduction)
 - [Drag-and-Drop Strategy](#drag-and-drop-strategy)
 - Drag-and-Drop Libraries
-    - [Dragula](#dragula)
-    - [RubaXa/Sortable](#rubaxasortable)
+  - [Dragula](#dragula)
+  - [RubaXa/Sortable](#rubaxasortable)
 
 ## Introduction
 
 In this article we'll look into using drag-and-drop with Mithril. Specifically we'll look to find or to develop a repeatable technique for implementing drag-and-drop. We'll be building on our [BELAS](Basic-App-Structure) app structure, so please read that article if you haven't already.
 
 Examples I've come across of drag-and-drop in Mithril are:
+
 - in the "[awesome-Mithril](https://github.com/orbitbot/awesome-mithril)" repo
 - in Leo Horie's Mithril blog: [Drag-n-drop file uploads](http://lhorie.github.io/mithril-blog/drag-n-drop-file-uploads.html)
 - in random JSBin-type snippets
@@ -30,7 +31,6 @@ Drag-and-drop is fiddly business: it needs to account for existing CSS-positioni
 
 Thus our drag-and-drop strategy is: there is no strategy -- just find a good library, figure out how to work with it.
 
-
 ## Drag-and-Drop Libraries
 
 In this section we'll consider specific drag-and-drop libraries:
@@ -41,4 +41,4 @@ Dragula, noted to work with "every sane browser and IE7+" advertises "Drag and d
 
 ### RubaXa/Sortable
 
-https://github.com/RubaXa/Sortable (TBD)
+<https://github.com/RubaXa/Sortable> (TBD)

@@ -1,6 +1,6 @@
 # Basic Elm-Like App Structure (BELAS)
 
-This is PART II of the article on [Basic Elm-Like App Structure (BELAS)](Basic-App-Structure).
+This is PART II of the article on [Basic Elm-Like App Structure (BELAS)](belas).
 
 ## PART II: routing
 
@@ -12,7 +12,7 @@ This is PART II of the article on [Basic Elm-Like App Structure (BELAS)](Basic-A
 
 Let's look at handling routing with the  app structure we've built. Our strategy will be to represent changes in the route as changes in the model, then to continue as before by using that model to render a view.
 
-Specifically, we'll use `m.route()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) we'll call a method of the `actions` object (we look at route-changes as "outside input"), the `actions` object will update `model`, which will then be rendered by `view()`.
+Specifically, we'll use `m.route()` and a [RouteResolver](https://mithril.js.org/route.html#routeresolver), in [`routeResolver.onmatch`](https://mithril.js.org/route.html#routeresolveronmatch) we'll call a method of the `actions` object (we consider route-changes "outside input"), the `actions` object will update `model`, which will then be rendered by `view()`.
 
 As an example let's create a small app which will display a "FRUITS" or "VEGETABLES" pane depending on whether we're on a "/fruits" or "/vegetables" route. We'll use the same `index.html` from PART I. Here's `app.js`:
 
@@ -115,13 +115,13 @@ function createView() {
 }
 ```
 
-Here's a  [Flems version of this code](http://tinyurl.com/yd3uozjk).
+Here's a  [Flems of this code](https://tinyurl.com/yx8x8ea5).
 
 ## Routing + Params
 
 What if our routes also had route- and maybe even query-params? As a contrived example let's say the `/fruits` and `/vegetables` routes have `:name` and `:color` respectively as optional route params, and `qty` in each case as a query param. Here's `app.js`:
 
-Note that while we hand-crafted a `RouteResolver` above, this time we "generate" one. If we have unique route names this is a "pattern" we can use with all routed apps.
+Also, while we hand-crafted a `RouteResolver` above, this time we "generate" one. If we have unique route names this is a "pattern" we can use with all routed apps.
 
 ###### code listing: routing + params
 
@@ -142,22 +142,22 @@ function main() {
 }
 
 function getSettings() {
-    var paths = [
+    var routes = [
             { name: "fruits", route: "/fruits" }
             , { name: "fruits-name", route: "/fruits/:name" }
             , { name: "vegetables", route: "/vegetables" }
             , { name: "vegetables-color", route: "/vegetables/:color" }
         ]
         , settings = {
-            paths: paths
-            , defaultRoute: paths[0].route + "?qty=1"
+            routes: routes
+            , defaultRoute: routes[0].route + "?qty=1"
         }
     return settings
 }
 
 function createModel(settings) {
     return {
-        paths: settings.paths.slice()
+        routes: settings.routes.slice()
         , routeName: undefined
         , params: undefined
     }
@@ -175,7 +175,7 @@ function createActions(model) {
 }
 
 function createRouteResolver(model, actions, view) {
-    return model.paths.reduce(function(acc, itm) {
+    return model.routes.reduce(function(acc, itm) {
         acc[itm.route] = {
             onmatch: function(params, route) {
                 actions.onNavigateTo(itm.name, params)
@@ -208,7 +208,7 @@ function createView() {
         }
 
         return m(".nav"
-            , model.paths.map(function(itm, idx) {
+            , model.routes.map(function(itm, idx) {
                 var href = (sampleParams[itm.name] || ("/" + itm.name))
                         + "?qty=" + (idx + 1)
                 return [
@@ -238,14 +238,15 @@ function createView() {
 }
 ```
 
-Here's a  [Flems version of this code](http://tinyurl.com/ybphlaud).
+Here's a  [Flems of this code](https://tinyurl.com/sgva5f5).
 
 ## Touchpoints
 
 Points to keep in mind:
 
-- sync-ing route-to-model starts with routeResolver-`onmatch()` calling `actions.onNavigateTo(...)` with arguments. What we pass as arguments depends on our routes and needs -- in our examples above it suffices to pass a "path name" since for us they're unique. We could have passed in "path.route" as well. The rule of thumb is to pass in something, even an artificial, generated value, that lets `onNavigateTo()` uniquely identify the route, and thereby figure out expected params and set model state.
-<br/><br/>BTW, while it's possible for `actions.onNavigateTo()` to get route information by calling `m.route.get()` directly, we pass in that information so as to keep our Mithril-aware code, here `createRouteResolver`, cohesive and decoupled from our Mithril-agnostic code, here `actions.onNavigateTo()`.
+- syncing route-to-model starts with routeResolver-`onmatch()` calling `actions.onNavigateTo(...)` with arguments. What we pass as arguments depends on our routes and needs -- in our examples above it suffices to pass a "route name" since for us they're unique. The rule of thumb is to pass in something, even an artificial, generated value, that lets `onNavigateTo()` uniquely identify the route, and thereby figure out expected params and set model state.
+
+BTW, while it's possible for `actions.onNavigateTo()` to get route information by calling `m.route.get()` directly, we pass in that information so as to keep our Mithril-aware code, here `createRouteResolver`, cohesive and decoupled from our Mithril-agnostic code, here `actions.onNavigateTo()`.
 
 ----------
-Continue to [PART III](Basic-App-Structure-3)
+Continue to [PART III](belas-3)

@@ -7,11 +7,11 @@ This is part of a [series of articles](Home) describing aspects of how I've come
 - [Table of Contents](#table-of-contents)
 - [Introduction](#introduction)
 - [Adding Meiosis](#adding-meiosis)
-    - [code listing: basic setup](#code-listing-basic-setup)
+  - [code listing: basic setup](#code-listing-basic-setup)
 - [Mithril Router Example Recreated](#mithril-router-example-recreated)
 - Odds-and-Ends
-    - [Touchpoints](#touchpoints)
-    - [path-to-regexp.js](#path-to-regexpjs)
+  - [Touchpoints](#touchpoints)
+  - [path-to-regexp.js](#path-to-regexpjs)
 
 ## Introduction
 
@@ -29,7 +29,7 @@ Let's use our app structure and recreate an example from Meiosis' documentation:
 
 With our app-structure, here's the basic setup.
 
-###### code listing: basic setup
+### code listing: basic setup
 
 ```javascript
 var settings = {
@@ -125,9 +125,9 @@ Notice that the returned function a) gets from `model` the "page" to navigate to
 
 What follows is our version of [Mithril Router](https://github.com/foxdonut/meiosis/wiki/Mithril-Router)
 
-Here's `index.html`:
+Here's `index.html`.
 
-_(Note: path-to-regexp-js is usually included via npm. Here we use a version from rawgit for demonstration only.)_
+(Note: path-to-regexp-js is usually included via npm. Here we use a version from rawgit for demonstration only.)
 
 ```html
 <!-- index.html -->
@@ -322,7 +322,7 @@ function createRouteSync(settings) {
 }
 ```
 
-Here's a [Flems version of this code](https://goo.gl/fZTekk)
+Here's a [Flems of this code](https://goo.gl/fZTekk)
 <br/>Here's the [src](https://github.com/pakx/the-mithril-diaries/tree/master/src/model-and-route-management-with-meiosis)
 
 ## Odds-and-Ends
